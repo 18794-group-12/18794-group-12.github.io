@@ -12,7 +12,7 @@ export const FILTER_ROWS: Row[] = [
   { label: 'High-pass', key: 'filter_hp_s1' },
   { label: 'High-freq. band', key: 'filter_hb_c0_667' },
   { label: 'Blur σ=4', key: 'filter_blur_s4' },
-  { label: 'Blur σ=16', key: null },
+  { label: 'Blur σ=16', key: 'filter_blur_s16' },
 ];
 export const CROP_ROWS: Row[] = [
   { label: '224 crop', key: 'crop_224' },

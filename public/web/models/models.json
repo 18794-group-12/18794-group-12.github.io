@@ -39,6 +39,14 @@
   "bytes": 22366733,
   "agree": 1.0
  },
+ "filter_blur_s16": {
+  "file": "filter_blur_s16.onnx",
+  "filter": "blur_s16",
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22365904,
+  "agree": 1.0
+ },
  "crop_224": {
   "file": "crop_224.onnx",
   "filter": null,
