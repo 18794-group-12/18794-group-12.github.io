@@ -5,10 +5,10 @@ export default function HomePage() {
   if (process.env.STATIC_EXPORT) {
     return (
       <>
-        <meta httpEquiv="refresh" content="0; url=/docs/" />
-        <a href="/docs/">Go to the docs</a>
+        <meta httpEquiv="refresh" content="0; url=/overview/" />
+        <a href="/overview/">Go to the overview</a>
       </>
     );
   }
-  redirect('/docs');
+  redirect('/overview');
 }

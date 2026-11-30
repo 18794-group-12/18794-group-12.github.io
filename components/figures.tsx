@@ -531,13 +531,13 @@ export function MethodMap({ caption }: { caption?: string }) {
       </El>
 
       <El x={xs[1]} y={Y} w={W} h={H} a="pop" d={350} className="fig-panel">
-        <Chip href="/docs/methods/filters" title="Filters" note="gray · high-pass · blur" />
-        <Chip href="/docs/methods/crops" title="Crops" note="224 · 64 · 32 px" />
+        <Chip href="/methods/filters" title="Filters" note="gray · high-pass · blur" />
+        <Chip href="/methods/crops" title="Crops" note="224 · 64 · 32 px" />
       </El>
 
       <El x={xs[2]} y={Y} w={W} h={H} a="pop" d={700} className="fig-panel">
-        <Chip href="/docs/methods/resnet" title="ResNet" note="ResNet-18, all layers fine-tuned" />
-        <Chip href="/docs/methods/probes" title="Probes" note="frozen CLIP · DINOv2 + linear" />
+        <Chip href="/methods/resnet" title="ResNet" note="ResNet-18, all layers fine-tuned" />
+        <Chip href="/methods/probes" title="Probes" note="frozen CLIP · DINOv2 + linear" />
       </El>
 
       <El x={xs[3]} y={Y} w={W} h={H} a="pop" d={1050} className="fig-panel">
