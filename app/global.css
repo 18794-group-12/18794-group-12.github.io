@@ -341,7 +341,6 @@ html > body[data-scroll-locked] {
 .lab-rn { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
 .lab-photo.crop { width: 112px; height: 112px; border: 3px solid #ef4444; flex: none; }
 .lab-col { flex: 1; min-width: 180px; display: grid; gap: 6px; align-content: start; }
-.lab-layers { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 12px; background: #fafbfd; border: 1px solid #eef0f4; }
 .lab-probes { display: grid; gap: 10px; }
 .lab-lane { display: flex; align-items: center; gap: 14px; }
 .lab-fam { width: 110px; flex: none; font-size: 15px; font-weight: 700; }

@@ -4,7 +4,7 @@
    pick one, and watch all 13 ResNet-18s from the project run on it, stage by stage.
    Heavy work happens in lib/attrib/worker.ts; this file is the page. */
 
-import { Play, PlayCircle, Shuffle, Upload } from 'lucide-react';
+import { Play, Shuffle, Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ALPHA_ROWS, NAMES, STAGES, truthOf, type Guess, type View, type WorkerMsg } from '@/lib/attrib/stages';
 
@@ -92,102 +92,6 @@ function Bar({ v, t }: { v: number; t: string }) {
       </span>
       <b className="lab-pct">{pct(v)}</b>
     </>
-  );
-}
-
-function ResNetLayers({ active }: { active: boolean }) {
-  const cy = 46;
-  const d = 10;
-  const blocks: [string, string, number, number, number][] = [
-    ['Layer 1', '64×56²', 34, 14, 62],
-    ['Layer 2', '128×28²', 108, 18, 50],
-    ['Layer 3', '256×14²', 188, 24, 38],
-    ['Layer 4', '512×7²', 274, 30, 28],
-  ];
-  return (
-    <svg viewBox="0 0 430 112" className="lab-layers" aria-label="ResNet-18 layer flow">
-      <defs>
-        <linearGradient id="labGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#8b5cf6" />
-        </linearGradient>
-      </defs>
-
-      <line x1="12" y1={cy} x2="32" y2={cy} stroke={active ? 'url(#labGrad)' : '#d9dde4'} strokeWidth="2.5" strokeLinecap="round" />
-
-      {blocks.map(([name, shape, x, w, h], i) => {
-        const y = cy - h / 2;
-        const nextX = i < 3 ? blocks[i + 1][2] - 4 : 348;
-        const fillFront = active ? '#eef2ff' : '#f1f2f5';
-        const fillSide = active ? '#ddd6fe' : '#e5e7eb';
-        const fillTop = active ? '#dbeafe' : '#f8fafc';
-        const stroke = active ? '#8b5cf6' : '#cbd5e1';
-        return (
-          <g key={name}>
-            <polygon
-              points={`${x},${y} ${x + d},${y - d * 0.6} ${x + w + d},${y - d * 0.6} ${x + w},${y}`}
-              fill={fillTop}
-              stroke={stroke}
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-            <polygon
-              points={`${x + w},${y} ${x + w + d},${y - d * 0.6} ${x + w + d},${y + h - d * 0.6} ${x + w},${y + h}`}
-              fill={fillSide}
-              stroke={stroke}
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-            <rect x={x} y={y} width={w} height={h} fill={fillFront} stroke={stroke} strokeWidth="1.2" strokeLinejoin="round" />
-            <text x={x + w / 2 + 4} y={90} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1f2430">
-              {name}
-            </text>
-            <text x={x + w / 2 + 4} y={102} textAnchor="middle" fontSize="8.5" fill="#6b7280">
-              {shape}
-            </text>
-            <line
-              x1={x + w + d + 2}
-              y1={cy}
-              x2={nextX}
-              y2={cy}
-              stroke={active ? 'url(#labGrad)' : '#d9dde4'}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </g>
-        );
-      })}
-
-      {[0, 1, 2, 3, 4].map((k) => (
-        <circle
-          key={k}
-          cx={356}
-          cy={cy - 20 + k * 10}
-          r={3.5}
-          fill={active ? '#eef2ff' : '#f1f2f5'}
-          stroke={active ? '#8b5cf6' : '#cbd5e1'}
-          strokeWidth="1.2"
-        />
-      ))}
-      <text x={356} y={90} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1f2430">
-        Pool
-      </text>
-      <text x={356} y={102} textAnchor="middle" fontSize="8.5" fill="#6b7280">
-        512
-      </text>
-
-      <line x1="364" y1={cy} x2="390" y2={cy} stroke={active ? 'url(#labGrad)' : '#d9dde4'} strokeWidth="2.2" strokeLinecap="round" />
-      <rect x={392} y={cy - 14} width={28} height={28} rx={7} fill={active ? 'url(#labGrad)' : '#f1f2f5'} />
-      <text x={406} y={cy + 3.5} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={active ? '#fff' : '#6b7280'}>
-        10
-      </text>
-      <text x={406} y={90} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1f2430">
-        fc
-      </text>
-      <text x={406} y={102} textAnchor="middle" fontSize="8.5" fill="#6b7280">
-        softmax
-      </text>
-    </svg>
   );
 }
 
@@ -327,7 +231,7 @@ export function BrowserDemo() {
           <Play size={14} /> Run
         </button>
         <button type="button" className="lab-act" onClick={() => run(true)} disabled={running || !items.length}>
-          <PlayCircle size={14} /> Run all
+          <Play size={14} /> Run all
         </button>
       </div>
 
@@ -443,30 +347,27 @@ function Panel({ r, item, running }: { r: Result | null; item: Item | null; runn
 
       <Card i={1} r={r} running={running}>
         {r.resnet ? (
-          <>
-            <ResNetLayers active />
-            <div className="lab-rn">
+          <div className="lab-rn">
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="lab-photo crop" src={r.resnet.view} alt="" />
+              <em className="lab-cap">224 px center crop</em>
+            </div>
+            <div className="lab-col">
+              {[...r.resnet.guess.prob!.keys()]
+                .sort((a, b) => r.resnet!.guess.prob![b] - r.resnet!.guess.prob![a])
+                .slice(0, 5)
+                .map((k) => (
+                  <div className="lab-row" key={k}>
+                    <span className="lab-nm">{NAMES[k]}</span>
+                    <Bar v={r.resnet!.guess.prob![k]} t={k === final ? tone(k, truth, final) : 'rest'} />
+                  </div>
+                ))}
               <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="lab-photo crop" src={r.resnet.view} alt="" />
-                <em className="lab-cap">224 px center crop</em>
-              </div>
-              <div className="lab-col">
-                {[...r.resnet.guess.prob!.keys()]
-                  .sort((a, b) => r.resnet!.guess.prob![b] - r.resnet!.guess.prob![a])
-                  .slice(0, 5)
-                  .map((k) => (
-                    <div className="lab-row" key={k}>
-                      <span className="lab-nm">{NAMES[k]}</span>
-                      <Bar v={r.resnet!.guess.prob![k]} t={k === final ? tone(k, truth, final) : 'rest'} />
-                    </div>
-                  ))}
-                <div>
-                  <Pill pred={final ?? null} t={tone(final ?? null, truth, final)} />
-                </div>
+                <Pill pred={final ?? null} t={tone(final ?? null, truth, final)} />
               </div>
             </div>
-          </>
+          </div>
         ) : null}
       </Card>
 
