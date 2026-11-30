@@ -1,0 +1,1182 @@
+[
+ {
+  "id": "flux_1_91_8_train",
+  "file": "samples/flux_1_91_8_train.png",
+  "thumb": "samples/flux_1_91_8_train_t.jpg",
+  "truth": 2,
+  "prompt": 91,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 2,
+    "conf": 0.6279
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 2,
+    "conf": 0.8739
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 2,
+    "conf": 0.5188
+   },
+   {
+    "label": "CLIP final",
+    "pred": 2,
+    "conf": 0.2536
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 2,
+    "conf": 0.9995
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 2,
+    "conf": 0.9642
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 0,
+    "conf": 0.5016
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 2,
+    "conf": 0.8705
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 2,
+    "conf": 0.717
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 2,
+    "conf": 0.5018
+   }
+  ]
+ },
+ {
+  "id": "flux_1_99_8_train",
+  "file": "samples/flux_1_99_8_train.png",
+  "thumb": "samples/flux_1_99_8_train_t.jpg",
+  "truth": 2,
+  "prompt": 99,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 2,
+    "conf": 0.5214
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 5,
+    "conf": 0.5948
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 5,
+    "conf": 0.4756
+   },
+   {
+    "label": "CLIP final",
+    "pred": 4,
+    "conf": 0.2514
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 2,
+    "conf": 0.9935
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 5,
+    "conf": 0.5917
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 2,
+    "conf": 0.3023
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 9,
+    "conf": 0.3331
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 4,
+    "conf": 0.7074
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 2,
+    "conf": 0.9111
+   }
+  ]
+ },
+ {
+  "id": "hyper_sd_2_8_train",
+  "file": "samples/hyper_sd_2_8_train.png",
+  "thumb": "samples/hyper_sd_2_8_train_t.jpg",
+  "truth": 9,
+  "prompt": 2,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 1,
+    "conf": 0.4476
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 9,
+    "conf": 0.7776
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 9,
+    "conf": 0.5919
+   },
+   {
+    "label": "CLIP final",
+    "pred": 9,
+    "conf": 0.2538
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 9,
+    "conf": 0.5335
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 9,
+    "conf": 0.8481
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 9,
+    "conf": 0.6998
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 9,
+    "conf": 0.8332
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 9,
+    "conf": 0.41
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 0,
+    "conf": 0.3993
+   }
+  ]
+ },
+ {
+  "id": "hyper_sd_52_8_train",
+  "file": "samples/hyper_sd_52_8_train.png",
+  "thumb": "samples/hyper_sd_52_8_train_t.jpg",
+  "truth": 9,
+  "prompt": 52,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 6,
+    "conf": 0.4273
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 9,
+    "conf": 0.4225
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 9,
+    "conf": 0.6186
+   },
+   {
+    "label": "CLIP final",
+    "pred": 9,
+    "conf": 0.4655
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 9,
+    "conf": 0.8749
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 9,
+    "conf": 0.9254
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 1,
+    "conf": 0.3451
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 1,
+    "conf": 0.6944
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 1,
+    "conf": 0.4418
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 9,
+    "conf": 0.3281
+   }
+  ]
+ },
+ {
+  "id": "if_40_8_train",
+  "file": "samples/if_40_8_train.png",
+  "thumb": "samples/if_40_8_train_t.jpg",
+  "truth": 6,
+  "prompt": 40,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.3837
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 6,
+    "conf": 0.9403
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 6,
+    "conf": 0.8001
+   },
+   {
+    "label": "CLIP final",
+    "pred": 6,
+    "conf": 0.2988
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 6,
+    "conf": 0.9933
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 6,
+    "conf": 0.9539
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 6,
+    "conf": 0.6337
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 2,
+    "conf": 0.9871
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 6,
+    "conf": 0.5543
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 7,
+    "conf": 0.9636
+   }
+  ]
+ },
+ {
+  "id": "if_66_8_train",
+  "file": "samples/if_66_8_train.png",
+  "thumb": "samples/if_66_8_train_t.jpg",
+  "truth": 6,
+  "prompt": 66,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 6,
+    "conf": 0.8123
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 6,
+    "conf": 0.874
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 6,
+    "conf": 0.7089
+   },
+   {
+    "label": "CLIP final",
+    "pred": 6,
+    "conf": 0.3313
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 6,
+    "conf": 0.9987
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 6,
+    "conf": 0.9708
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 6,
+    "conf": 0.9557
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 6,
+    "conf": 0.7721
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 6,
+    "conf": 0.9974
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 6,
+    "conf": 0.9526
+   }
+  ]
+ },
+ {
+  "id": "kandinsky_24_8_train",
+  "file": "samples/kandinsky_24_8_train.png",
+  "thumb": "samples/kandinsky_24_8_train_t.jpg",
+  "truth": 4,
+  "prompt": 24,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.3949
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 4,
+    "conf": 0.333
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 4,
+    "conf": 0.5958
+   },
+   {
+    "label": "CLIP final",
+    "pred": 4,
+    "conf": 0.4004
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 4,
+    "conf": 0.9647
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 5,
+    "conf": 0.3598
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 4,
+    "conf": 0.27
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 4,
+    "conf": 0.9912
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 4,
+    "conf": 0.7076
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 4,
+    "conf": 0.6946
+   }
+  ]
+ },
+ {
+  "id": "kandinsky_2_8_train",
+  "file": "samples/kandinsky_2_8_train.png",
+  "thumb": "samples/kandinsky_2_8_train_t.jpg",
+  "truth": 4,
+  "prompt": 2,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.2999
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 4,
+    "conf": 0.8654
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 4,
+    "conf": 0.872
+   },
+   {
+    "label": "CLIP final",
+    "pred": 3,
+    "conf": 0.2421
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 4,
+    "conf": 0.645
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 4,
+    "conf": 0.9648
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 7,
+    "conf": 0.2852
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 2,
+    "conf": 0.9832
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 4,
+    "conf": 0.7092
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 4,
+    "conf": 0.6389
+   }
+  ]
+ },
+ {
+  "id": "kolors_60_8_train",
+  "file": "samples/kolors_60_8_train.png",
+  "thumb": "samples/kolors_60_8_train_t.jpg",
+  "truth": 5,
+  "prompt": 60,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 5,
+    "conf": 0.2226
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 5,
+    "conf": 0.3832
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 5,
+    "conf": 0.5297
+   },
+   {
+    "label": "CLIP final",
+    "pred": 7,
+    "conf": 0.2762
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 2,
+    "conf": 0.8778
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 5,
+    "conf": 0.8143
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 2,
+    "conf": 0.3322
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 5,
+    "conf": 0.921
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 5,
+    "conf": 0.7712
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 5,
+    "conf": 0.5296
+   }
+  ]
+ },
+ {
+  "id": "kolors_91_8_train",
+  "file": "samples/kolors_91_8_train.png",
+  "thumb": "samples/kolors_91_8_train_t.jpg",
+  "truth": 5,
+  "prompt": 91,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 2,
+    "conf": 0.508
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 2,
+    "conf": 0.3681
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 2,
+    "conf": 0.3147
+   },
+   {
+    "label": "CLIP final",
+    "pred": 2,
+    "conf": 0.4541
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 0,
+    "conf": 0.8303
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 0,
+    "conf": 0.5525
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 1,
+    "conf": 0.4427
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 5,
+    "conf": 0.8069
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 5,
+    "conf": 0.3437
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 5,
+    "conf": 0.3726
+   }
+  ]
+ },
+ {
+  "id": "lumina_24_8_train",
+  "file": "samples/lumina_24_8_train.png",
+  "thumb": "samples/lumina_24_8_train_t.jpg",
+  "truth": 8,
+  "prompt": 24,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.6789
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 8,
+    "conf": 0.5047
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 8,
+    "conf": 0.6018
+   },
+   {
+    "label": "CLIP final",
+    "pred": 8,
+    "conf": 0.2006
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 8,
+    "conf": 0.599
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 8,
+    "conf": 0.4567
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 3,
+    "conf": 0.639
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 8,
+    "conf": 0.9316
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 8,
+    "conf": 0.8934
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 8,
+    "conf": 0.4155
+   }
+  ]
+ },
+ {
+  "id": "lumina_49_8_train",
+  "file": "samples/lumina_49_8_train.png",
+  "thumb": "samples/lumina_49_8_train_t.jpg",
+  "truth": 8,
+  "prompt": 49,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.378
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 8,
+    "conf": 0.92
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 8,
+    "conf": 0.9124
+   },
+   {
+    "label": "CLIP final",
+    "pred": 8,
+    "conf": 0.3431
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 8,
+    "conf": 0.7608
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 8,
+    "conf": 0.8867
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 8,
+    "conf": 0.708
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 8,
+    "conf": 1.0
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 8,
+    "conf": 0.8224
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 8,
+    "conf": 0.5003
+   }
+  ]
+ },
+ {
+  "id": "pixart_alpha_42_8_train",
+  "file": "samples/pixart_alpha_42_8_train.png",
+  "thumb": "samples/pixart_alpha_42_8_train_t.jpg",
+  "truth": 3,
+  "prompt": 42,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.6615
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 3,
+    "conf": 0.7673
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 3,
+    "conf": 0.6608
+   },
+   {
+    "label": "CLIP final",
+    "pred": 4,
+    "conf": 0.2524
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 3,
+    "conf": 0.9702
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 7,
+    "conf": 0.5448
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 3,
+    "conf": 0.7647
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 3,
+    "conf": 0.9982
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 3,
+    "conf": 0.4399
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 1,
+    "conf": 0.2377
+   }
+  ]
+ },
+ {
+  "id": "pixart_alpha_52_8_train",
+  "file": "samples/pixart_alpha_52_8_train.png",
+  "thumb": "samples/pixart_alpha_52_8_train_t.jpg",
+  "truth": 3,
+  "prompt": 52,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 3,
+    "conf": 0.6729
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 3,
+    "conf": 0.7537
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 3,
+    "conf": 0.6227
+   },
+   {
+    "label": "CLIP final",
+    "pred": 3,
+    "conf": 0.3245
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 3,
+    "conf": 0.9895
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 9,
+    "conf": 0.3283
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 2,
+    "conf": 0.1883
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 5,
+    "conf": 0.5742
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 3,
+    "conf": 0.6594
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 3,
+    "conf": 0.6658
+   }
+  ]
+ },
+ {
+  "id": "sd_3_40_8_train",
+  "file": "samples/sd_3_40_8_train.png",
+  "thumb": "samples/sd_3_40_8_train_t.jpg",
+  "truth": 0,
+  "prompt": 40,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 9,
+    "conf": 0.2433
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 0,
+    "conf": 0.4973
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 3,
+    "conf": 0.449
+   },
+   {
+    "label": "CLIP final",
+    "pred": 0,
+    "conf": 0.4291
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 0,
+    "conf": 0.5669
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 0,
+    "conf": 0.8603
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 0,
+    "conf": 0.2609
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 4,
+    "conf": 0.8722
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 6,
+    "conf": 0.2605
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 6,
+    "conf": 0.275
+   }
+  ]
+ },
+ {
+  "id": "sd_3_96_8_train",
+  "file": "samples/sd_3_96_8_train.png",
+  "thumb": "samples/sd_3_96_8_train_t.jpg",
+  "truth": 0,
+  "prompt": 96,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 0,
+    "conf": 0.329
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 0,
+    "conf": 0.6869
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 0,
+    "conf": 0.5574
+   },
+   {
+    "label": "CLIP final",
+    "pred": 5,
+    "conf": 0.2701
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 8,
+    "conf": 0.839
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 0,
+    "conf": 0.8427
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 0,
+    "conf": 0.6333
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 8,
+    "conf": 0.997
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 0,
+    "conf": 0.7307
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 0,
+    "conf": 0.7467
+   }
+  ]
+ },
+ {
+  "id": "sd_cascade_66_8_train",
+  "file": "samples/sd_cascade_66_8_train.png",
+  "thumb": "samples/sd_cascade_66_8_train_t.jpg",
+  "truth": 7,
+  "prompt": 66,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 8,
+    "conf": 0.2686
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 4,
+    "conf": 0.2362
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 7,
+    "conf": 0.3046
+   },
+   {
+    "label": "CLIP final",
+    "pred": 4,
+    "conf": 0.2478
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 7,
+    "conf": 0.7516
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 7,
+    "conf": 0.4877
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 7,
+    "conf": 0.6302
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 7,
+    "conf": 0.7159
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 7,
+    "conf": 0.9685
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 7,
+    "conf": 0.4721
+   }
+  ]
+ },
+ {
+  "id": "sd_cascade_91_8_train",
+  "file": "samples/sd_cascade_91_8_train.png",
+  "thumb": "samples/sd_cascade_91_8_train_t.jpg",
+  "truth": 7,
+  "prompt": 91,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 1,
+    "conf": 0.2318
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 7,
+    "conf": 0.8513
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 7,
+    "conf": 0.7193
+   },
+   {
+    "label": "CLIP final",
+    "pred": 7,
+    "conf": 0.3454
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 1,
+    "conf": 0.5185
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 7,
+    "conf": 0.8271
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 7,
+    "conf": 0.8075
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 5,
+    "conf": 0.4522
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 7,
+    "conf": 0.9289
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 7,
+    "conf": 0.7913
+   }
+  ]
+ },
+ {
+  "id": "sdxl_24_8_train",
+  "file": "samples/sdxl_24_8_train.png",
+  "thumb": "samples/sdxl_24_8_train_t.jpg",
+  "truth": 1,
+  "prompt": 24,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 9,
+    "conf": 0.4651
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 1,
+    "conf": 0.5436
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 1,
+    "conf": 0.3182
+   },
+   {
+    "label": "CLIP final",
+    "pred": 1,
+    "conf": 0.2763
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 1,
+    "conf": 0.9982
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 7,
+    "conf": 0.5326
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 4,
+    "conf": 0.2621
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 9,
+    "conf": 0.8608
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 5,
+    "conf": 0.4079
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 5,
+    "conf": 0.5961
+   }
+  ]
+ },
+ {
+  "id": "sdxl_96_8_train",
+  "file": "samples/sdxl_96_8_train.png",
+  "thumb": "samples/sdxl_96_8_train_t.jpg",
+  "truth": 1,
+  "prompt": 96,
+  "probes": [
+   {
+    "label": "CLIP block 3",
+    "pred": 2,
+    "conf": 0.3091
+   },
+   {
+    "label": "CLIP block 6",
+    "pred": 1,
+    "conf": 0.265
+   },
+   {
+    "label": "CLIP block 9",
+    "pred": 7,
+    "conf": 0.2604
+   },
+   {
+    "label": "CLIP final",
+    "pred": 7,
+    "conf": 0.3482
+   },
+   {
+    "label": "DINOv2 block 3",
+    "pred": 1,
+    "conf": 0.7365
+   },
+   {
+    "label": "DINOv2 block 6",
+    "pred": 3,
+    "conf": 0.2837
+   },
+   {
+    "label": "DINOv2 block 9",
+    "pred": 7,
+    "conf": 0.4555
+   },
+   {
+    "label": "DINOv2 final",
+    "pred": 8,
+    "conf": 0.9893
+   },
+   {
+    "label": "Hand-crafted high-pass",
+    "pred": 1,
+    "conf": 0.5722
+   },
+   {
+    "label": "Hand-crafted DCT",
+    "pred": 1,
+    "conf": 0.3473
+   }
+  ]
+ }
+]

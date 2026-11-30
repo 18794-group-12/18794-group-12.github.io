@@ -1,0 +1,106 @@
+{
+ "alpha_0.00": {
+  "file": "alpha_0.00.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 0.995
+ },
+ "filter_gray_100": {
+  "file": "filter_gray_100.onnx",
+  "filter": "gray_100",
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 0.995
+ },
+ "filter_hp_s1": {
+  "file": "filter_hp_s1.onnx",
+  "filter": "hp_s1",
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "filter_hb_c0_667": {
+  "file": "filter_hb_c0_667.onnx",
+  "filter": "hb_c0_667",
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 0.985
+ },
+ "filter_blur_s4": {
+  "file": "filter_blur_s4.onnx",
+  "filter": "blur_s4",
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "crop_224": {
+  "file": "crop_224.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "crop_64": {
+  "file": "crop_64.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 64,
+  "bytes": 22366731,
+  "agree": 1.0
+ },
+ "crop_32": {
+  "file": "crop_32.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 32,
+  "bytes": 22366731,
+  "agree": 1.0
+ },
+ "crop_resize_224": {
+  "file": "crop_resize_224.onnx",
+  "filter": null,
+  "mode": "resize",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "alpha_0.25": {
+  "file": "alpha_0.25.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "alpha_0.50": {
+  "file": "alpha_0.50.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ },
+ "alpha_0.75": {
+  "file": "alpha_0.75.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 0.995
+ },
+ "alpha_1.00": {
+  "file": "alpha_1.00.onnx",
+  "filter": null,
+  "mode": "crop",
+  "size": 224,
+  "bytes": 22366733,
+  "agree": 1.0
+ }
+}
