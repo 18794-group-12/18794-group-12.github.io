@@ -588,10 +588,11 @@ function CropBody({ item }: { item: SeenItem }) {
   const [step, setStep] = useState(-1);
   const [side, setSide] = useState(1024);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const thumbs = useRef<(HTMLCanvasElement | null)[]>([]);
   const pics = useRef<{ mid: HTMLImageElement; tile: HTMLImageElement } | null>(null);
   const sideRef = useRef(1024);
 
-  const L = 360, IX = 30, IY = 62, VX = 450, VY = 62;
+  const L = 340, IX = 24, IY = 62, VX = 420, VY = 62;
 
   // step through the four crops, then start over
   useEffect(() => {
@@ -619,10 +620,10 @@ function CropBody({ item }: { item: SeenItem }) {
 
   /* what the model sees: crop `side` px from the centre of the 1024 px image, resize to 224 if larger,
      shown blown up. Crops up to 224 px come from the native-resolution centre tile. */
-  const draw = () => {
-    const cv = canvas.current, p = pics.current;
+  const render = (cv: HTMLCanvasElement | null, side: number) => {
+    const p = pics.current;
     if (!cv || !p || !p.mid.complete || !p.tile.complete) return;
-    const s = Math.max(8, Math.min(1024, sideRef.current));
+    const s = Math.max(8, Math.min(1024, side));
     const n = Math.round(Math.min(224, s));
     const off = document.createElement('canvas');
     off.width = off.height = n;
@@ -638,10 +639,16 @@ function CropBody({ item }: { item: SeenItem }) {
     g.clearRect(0, 0, cv.width, cv.height);
     g.drawImage(off, 0, 0, cv.width, cv.height);
   };
+  const draw = () => render(canvas.current, sideRef.current);
+  // one small copy of the model input for every crop size, like a contact sheet
+  const drawThumbs = () => CROPS.forEach((c, k) => render(thumbs.current[k], c.side));
 
   useEffect(() => {
     const mid = new Image(), tile = new Image();
-    mid.onload = tile.onload = draw;
+    mid.onload = tile.onload = () => {
+      draw();
+      drawThumbs();
+    };
     mid.src = src('seen', item.id);
     tile.src = src('seen', item.id, '_c');
     pics.current = { mid, tile };
@@ -657,7 +664,7 @@ function CropBody({ item }: { item: SeenItem }) {
     <>
       <T x={IX + L / 2} y={20} size={18} weight={700} a="fade">1024 px image</T>
       <T x={VX + L / 2} y={20} size={18} weight={700} a="fade" d={100}>Model input</T>
-      <T x={1000} y={20} size={18} weight={700} a="fade" d={200}>Accuracy</T>
+      <T x={990} y={20} size={18} weight={700} a="fade" d={200}>Accuracy</T>
 
       <Photo url={src('seen', item.id)} x={IX} y={IY} s={L} />
       <El x={bx} y={by} w={box} h={box} className="fig-cropmark" style={{ opacity: step < 0 ? 0 : 1 }} />
@@ -677,19 +684,22 @@ function CropBody({ item }: { item: SeenItem }) {
       {CROPS.map((c, k) => {
         const done = step >= k;
         const tone = c.acc < 50 ? C.red : C.blue;
-        const y = 70 + k * 92;
+        const y = 56 + k * 98;
         return (
           <div key={c.label}>
-            <El x={850} y={y - 10} w={330} h={78} className={`fig-hi${step === k ? ' on' : ''}`} />
-            <T x={866} y={y} w={200} size={17} weight={700} align="left" a="fade" d={250 + k * 80}>
+            <El x={792} y={y - 4} w={396} h={94} className={`fig-hi${step === k ? ' on' : ''}`} />
+            <El x={802} y={y + 2} w={82} h={82} className={`fig-thumb${done ? ' done' : ''}${step === k ? ' on' : ''}`}>
+              <canvas ref={(el) => void (thumbs.current[k] = el)} width={164} height={164} />
+            </El>
+            <T x={900} y={y + 10} w={200} size={17} weight={700} align="left" a="fade" d={250 + k * 80}>
               {c.label}
             </T>
-            {done ? <Mark x={1142} y={y - 3} ok={item.crop[k] === item.true} /> : null}
-            <El x={866} y={y + 30} w={220} h={22} a="fade" d={250 + k * 80} className="fig-track">
+            {done ? <Mark x={1150} y={y + 7} ok={item.crop[k] === item.true} /> : null}
+            <El x={900} y={y + 42} w={190} h={22} a="fade" d={250 + k * 80} className="fig-track">
               <i style={{ width: done ? `${c.acc}%` : 0, background: tone }} />
               <span style={{ left: '10%' }} />
             </El>
-            <T x={1166} y={y + 27} w={80} size={20} weight={700} align="right" color={tone}>
+            <T x={1176} y={y + 39} w={80} size={20} weight={700} align="right" color={tone}>
               {done ? `${c.acc.toFixed(1)}%` : ''}
             </T>
           </div>
