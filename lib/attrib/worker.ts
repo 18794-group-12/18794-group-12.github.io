@@ -21,7 +21,7 @@ const post = (m: WorkerMsg, transfer: Transferable[] = []) => self.postMessage(m
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function getManifest() {
-  manifest ??= await (await fetch('/web/models/models.json')).json();
+  manifest ??= await (await fetch('/web/models/models.json', { cache: 'no-cache' })).json();
   return manifest!;
 }
 
@@ -62,7 +62,7 @@ async function ensure(keys: string[], job: number, label: string) {
   const m = await getManifest();
   const missing = keys.filter((k) => !sessions.has(k));
   if (!missing.length) return Promise.all(keys.map((k) => sessions.get(k)!));
-  const total = missing.reduce((s, k) => s + m[k].bytes, 0);
+  const total = missing.reduce((s, k) => s + (m[k]?.bytes ?? 0), 0);
   let loaded = 0;
   const tick = (n: number) => {
     loaded += n;
