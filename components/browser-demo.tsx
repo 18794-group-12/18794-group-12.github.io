@@ -8,7 +8,7 @@ import { Play, Shuffle, Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ALPHA_ROWS, NAMES, STAGES, truthOf, type Guess, type View, type WorkerMsg } from '@/lib/attrib/stages';
 
-const MAX_IMAGES = 10;
+const MAX_IMAGES = 9;
 type Sample = { id: string; file: string; thumb: string; truth: number; probes: { label: string; pred: number; conf: number }[] };
 type Item = { id: string; name: string; thumb: string; src: Blob | string; truth: number | null; probes: Sample['probes'] | null; final?: number };
 type Result = {
@@ -164,7 +164,7 @@ export function BrowserDemo() {
     setItems(pick.map((s) => ({ id: s.id, name: `${s.id}.png`, thumb: `/web/demo/${s.thumb}`, src: `/web/demo/${s.file}`, truth: s.truth, probes: s.probes })));
     setPicked(0);
     setR(null);
-    setLabel('10 DRAGON test images with a known source · pick one, then Run');
+    setLabel(`${MAX_IMAGES} DRAGON test images with a known source · pick one, then Run`);
   };
 
   const onFiles = (files: FileList | null) => {
@@ -279,7 +279,7 @@ function Progress({ done, running, label }: { done: number; running: boolean; la
 }
 
 function Panel({ r, item, running }: { r: Result | null; item: Item | null; running: boolean }) {
-  if (!r || !item) return <div className="lab-empty">Upload up to 10 images or load the samples, then pick one and press Run.</div>;
+  if (!r || !item) return <div className="lab-empty">Upload up to {MAX_IMAGES} images or load the samples, then pick one and press Run.</div>;
   const truth = item.truth;
   const final = r.resnet?.guess.prob ? argmax(r.resnet.guess.prob) : undefined;
   const g = (x: Guess) => (x.prob ? { pred: argmax(x.prob), conf: Math.max(...x.prob) } : { pred: null, conf: 0 });
