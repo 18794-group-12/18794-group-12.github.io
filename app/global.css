@@ -265,7 +265,7 @@ html > body[data-scroll-locked] {
 .lab-act.go { background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; border: 0; }
 .lab-act.go:hover:not(:disabled) { opacity: .92; }
 .lab-act:disabled { opacity: .45; cursor: default; }
-.lab-queue { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin-bottom: 10px; scrollbar-width: thin; }
+.lab-queue { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 4px 2px 8px; margin-bottom: 10px; }
 .lab-queue button { flex: none; width: 104px; padding: 0; border: 0; background: none; cursor: pointer; }
 .lab-queue button:disabled { opacity: .45; cursor: default; }
 .lab-queue img { display: block; width: 104px; height: 104px; object-fit: cover; border-radius: 12px; outline: 3px solid transparent; outline-offset: 2px; transition: outline-color .15s; }
