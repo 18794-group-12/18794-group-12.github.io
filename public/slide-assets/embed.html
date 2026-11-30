@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualization Embed</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: Arial, "PingFang SC", sans-serif; }
+  #stage-host { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .hud {
+    position: fixed; right: 12px; bottom: 12px; z-index: 20;
+    display: flex; gap: 6px; opacity: 0; transition: opacity 0.15s;
+  }
+  body:hover .hud { opacity: 0.9; }
+  .hud button {
+    font: 12px/1 system-ui, -apple-system, sans-serif;
+    padding: 6px 10px; border-radius: 6px;
+    border: 1px solid rgba(128,128,128,0.28);
+    background: rgba(255,255,255,0.9); color: #1f2328;
+    cursor: pointer; backdrop-filter: blur(6px);
+  }
+  .hud button:hover { background: #fff; }
+</style>
+<link rel="stylesheet" href="batches.css?v=5">
+<link rel="stylesheet" href="flows.css?v=5">
+</head>
+<body>
+<div id="stage-host"></div>
+<script src="stage.js?v=5"></script>
+<script src="batches.data.js?v=5"></script>
+<script src="batches.js?v=5"></script>
+<script src="flows.data.js?v=5"></script>
+<script src="flows.js?v=5"></script>
+<script>
+/* Controls live outside the frame (components/viz-frame.tsx) and talk to it with postMessage:
+   {type:'toggle'} / {type:'restart'} / {type:'item', item}. With ?wait=1 nothing is drawn until an item arrives. */
+const MOUNTS = { batches: mountBatches, resnet: mountResnet, filters: mountFilters, probes: mountProbes };
+const params = new URLSearchParams(location.search);
+const mountFn = MOUNTS[params.get('viz')] || MOUNTS.batches;
+const host = document.getElementById('stage-host');
+const tell = paused => parent.postMessage({ type: 'viz-paused', paused }, location.origin);
+let player = null;
+function mount(item, id) {
+  if (player) player.destroy();
+  player = mountFn(host, item);
+  player.onchange = tell;
+  tell(false);
+  parent.postMessage({ type: 'viz-mounted', id }, location.origin);
+}
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  const { type, item, id } = e.data;
+  if (type === 'item') mount(item, id);
+  else if (type === 'toggle' && player) tell(player.toggle());
+  else if (type === 'restart' && player) { player.restart(); tell(false); }
+});
+if (params.get('wait') !== '1') mount();
+</script>
+</body>
+</html>

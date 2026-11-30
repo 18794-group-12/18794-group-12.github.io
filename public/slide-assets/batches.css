@@ -1,0 +1,37 @@
+/* Look: shadcn/ui neutral tokens, badge and progress styles (MIT).
+   Motion: border-beam and animated-beam ideas from Magic UI (MIT), rewritten without React. */
+.sframe { position: relative; flex: none; overflow: hidden; background: #fff; cursor: pointer; box-shadow: 0 2px 14px rgba(0,0,0,.1); }
+/* Google Sans (SIL OFL), kept locally so the page and the GIF export also work offline. */
+@font-face { font-family: "Google Sans Local"; src: url("assets/fonts/GoogleSans.ttf") format("truetype"); font-weight: 400 700; font-display: block; }
+
+#bstage {
+  --muted: #f5f5f5; --muted-foreground: #737373; --border: #e5e5e5; --primary: #171717; --foreground: #0a0a0a;
+  --beam-from: #3b82f6; --beam-to: #8b5cf6; --ok: #16a34a; --ok-bg: #f0fdf4; --no: #dc2626; --no-bg: #fef2f2;
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; color: var(--foreground);
+  font-family: "Google Sans Local", -apple-system, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif; text-align: left;
+}
+#bstage .small { font-size: 18px; color: var(--muted-foreground); }
+
+#bstage #strip { position: absolute; left: 30px; top: 0; width: 1220px; height: 220px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 110px, #000 calc(100% - 110px), transparent 100%); }
+#bstage #strip .photo { margin-left: -30px; }
+#bstage .photo { position: absolute; object-fit: cover; border-radius: 14px; display: block; }
+#bstage .badge { display: inline-block; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 16px; font-weight: 500; line-height: 30px; white-space: nowrap; background: #fff; }
+#bstage .badge.solid { background: var(--primary); border-color: var(--primary); color: #fff; }
+#bstage .badge.ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+#bstage .badge.no { background: var(--no-bg); border-color: #fecaca; color: var(--no); }
+#bstage #verdict { position: absolute; left: 0; right: 0; top: 206px; text-align: center; }
+#bstage .slot { position: absolute; border-radius: 14px; border: 2px dashed #e0e0e0; }
+#bstage .slotcap { position: absolute; width: 120px; text-align: center; font-size: 14px; line-height: 18px; color: var(--no); white-space: nowrap; }
+#bstage .hi { position: absolute; border-radius: 12px; border: 1.5px solid transparent; transition: none; }
+#bstage .hi.ok { background: var(--ok-bg); border-color: #bbf7d0; }
+#bstage .hi.no { background: var(--no-bg); border-color: #fecaca; }
+#bstage .track { position: absolute; border-radius: 9px; background: rgba(115,115,115,.09); overflow: hidden; }
+#bstage .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 9px 9px 0 0; background: #a3a3a3; }
+#bstage .fill.win { background: linear-gradient(180deg, var(--beam-to), var(--beam-from)); }
+#bstage .num { position: absolute; width: 100px; text-align: center; font-size: 17px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+#bstage .num.win { color: var(--foreground); font-weight: 700; }
+#bstage .name { position: absolute; width: 120px; text-align: center; font-size: 17px; font-weight: 500; white-space: nowrap; }
+#bstage .name.win { font-weight: 700; }
+#bstage .dot { position: absolute; display: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; place-items: center; border: 2px solid #fff; }
+#bstage svg.layer { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
