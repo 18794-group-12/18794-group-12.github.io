@@ -4,7 +4,7 @@
    pick one, and watch all 13 ResNet-18s from the project run on it, stage by stage.
    Heavy work happens in lib/attrib/worker.ts; this file is the page. */
 
-import { Download, ImagePlus, Play, PlayCircle, Shuffle } from 'lucide-react';
+import { Play, PlayCircle, Shuffle, Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ALPHA_ROWS, NAMES, STAGES, truthOf, type Guess, type View, type WorkerMsg } from '@/lib/attrib/stages';
 
@@ -224,7 +224,6 @@ export function BrowserDemo() {
   const [label, setLabel] = useState('Pick an image and press Run');
   const [r, setR] = useState<Result | null>(null);
   const [current, setCurrent] = useState<Item | null>(null);
-  const [cache, setCache] = useState<{ loaded: number; total: number; done: boolean } | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -233,7 +232,7 @@ export function BrowserDemo() {
     worker.current = w;
     w.onmessage = (e: MessageEvent<WorkerMsg>) => {
       const m = e.data;
-      if (m.type === 'cached') return setCache(m);
+      if (m.type === 'cached') return;
       if (m.job !== job.current) return;
       if (m.type === 'loading') setLabel(`${m.label} · ${mb(m.loaded)} / ${mb(m.total)} (only the first time)`);
       else if (m.type === 'error') {
@@ -316,24 +315,20 @@ export function BrowserDemo() {
 
   return (
     <div className="lab not-prose">
-      <div className="lab-top">
-        <label className="lab-drop" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), onFiles(e.dataTransfer.files))}>
+      <div className="lab-top" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), onFiles(e.dataTransfer.files))}>
+        <label className="lab-act">
           <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} />
-          <ImagePlus size={22} />
-          <b>Drop up to {MAX_IMAGES} images</b>
-          <em>or click to choose</em>
+          <Upload size={14} /> Input
         </label>
-        <div className="lab-btns">
-          <button type="button" onClick={loadSamples} disabled={running || !samples.length}>
-            <Shuffle size={15} /> Use 10 sample images
-          </button>
-          <button type="button" className="go" onClick={() => run(false)} disabled={running || !items.length}>
-            <Play size={15} /> Run selected
-          </button>
-          <button type="button" onClick={() => run(true)} disabled={running || !items.length}>
-            <PlayCircle size={15} /> Run all, one by one
-          </button>
-        </div>
+        <button type="button" className="lab-act" onClick={loadSamples} disabled={running || !samples.length}>
+          <Shuffle size={14} /> Samples
+        </button>
+        <button type="button" className="lab-act go" onClick={() => run(false)} disabled={running || !items.length}>
+          <Play size={14} /> Run
+        </button>
+        <button type="button" className="lab-act" onClick={() => run(true)} disabled={running || !items.length}>
+          <PlayCircle size={14} /> Run all
+        </button>
       </div>
 
       {items.length ? (
@@ -352,20 +347,6 @@ export function BrowserDemo() {
 
       <Progress done={r?.done ?? 0} running={running} label={error ? `Error: ${error}` : label} />
       <Panel r={r} item={current} running={running} />
-
-      <p className="lab-note">
-        Runs in your browser: 13 ResNet-18s (277 MB, downloaded once and cached) and the same preprocessing as the recorded runs.
-        The models only know these 10 generators, so any other picture still gets one of the 10 names.{' '}
-        {cache?.done ? (
-          <span>All models are cached.</span>
-        ) : cache ? (
-          <span>Downloading models · {mb(cache.loaded)} / {mb(cache.total)}</span>
-        ) : (
-          <button type="button" onClick={() => worker.current?.postMessage({ type: 'preload' })}>
-            <Download size={12} /> Download all models now
-          </button>
-        )}
-      </p>
     </div>
   );
 }
