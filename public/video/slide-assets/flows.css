@@ -1,0 +1,19 @@
+/* Extra pieces for the three method animations (stage and photo styles come from batches.css). */
+#bstage.flow .t { text-align: center; white-space: nowrap; line-height: 1.35; }
+#bstage.flow .t.r { text-align: right; line-height: 21px; }
+#bstage.flow .cropmark { border: 3px solid var(--blue); box-shadow: 0 0 0 1px #fff; pointer-events: none; }
+#bstage.flow .cropview { border-radius: 10px; background-size: 457.2%; background-position: center; transform-origin: 50% 50%; box-shadow: 0 0 0 3px var(--blue), 0 8px 22px rgba(0,0,0,.18); }
+#bstage.flow .htrack { border-radius: 6px; background: var(--track); overflow: hidden; }
+#bstage.flow .hfill { height: 100%; width: 0; border-radius: 6px; background: var(--border); }
+#bstage.flow .verdict2 { height: 38px; border-radius: 10px; border: 2.5px solid; text-align: center; font-size: 20px; font-weight: 700; line-height: 33px; }
+#bstage.flow .verdict2.ok { color: var(--blue); border-color: var(--blue); background: var(--tint); }
+#bstage.flow .verdict2.no { color: var(--warm); border-color: var(--warm); background: var(--warm-tint); }
+#bstage.flow .testcard { border: 2.5px solid var(--line); border-radius: 14px; background: #fff; text-align: center; padding-top: 9px; box-shadow: 0 2px 8px rgba(0,0,0,.05); transition: none; }
+#bstage.flow .testcard b { display: block; font-size: 20px; }
+#bstage.flow .testcard em { display: block; font-size: 13px; font-style: normal; color: var(--muted); margin-top: 1px; }
+#bstage.flow .filterbox { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+#bstage.flow .filterbox img { width: 100%; height: 100%; display: block; }
+#bstage.flow .filterbox i { position: absolute; left: 0; right: 0; height: 3px; background: var(--blue); box-shadow: 0 0 0 2px rgba(255,255,255,.75); }
+#bstage.flow .finalpill { border-radius: 999px; border: 1.5px solid var(--border); text-align: center; font-size: 15px; font-weight: 600; line-height: 31px; }
+#bstage.flow .pbar { border-radius: 8px 8px 0 0; background: var(--blue2); }
+#bstage.flow .probetag { border: 1.5px dashed var(--faint); border-radius: 10px; text-align: center; font-size: 14px; line-height: 1.3; padding-top: 10px; color: var(--ink); }

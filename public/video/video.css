@@ -1,5 +1,5 @@
 /* Shared look of the video: same tokens as the slides (slide-assets/batches.css) and the site. */
-@font-face { font-family: "Google Sans Local"; src: url("/web/slide-assets/assets/fonts/GoogleSans.ttf") format("truetype"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Google Sans Local"; src: url("/video/slide-assets/assets/fonts/GoogleSans.ttf") format("truetype"); font-weight: 400 700; font-display: block; }
 
 :root {
   --ink: #3c3c43; --sub: #67676c; --line: #e2e2e3; --soft: #ebebef;
