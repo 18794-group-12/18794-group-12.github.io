@@ -27,9 +27,6 @@ SCENES.sweep = host => {
     const lab = B.text(cx, BASE + 14, `α = ${a}`, 19, C.ink, 700);
     return { v, bars, lab };
   });
-  const line = key => B.path(sv, cols.map((c, k) => `${k ? 'L' : 'M'}${c.bars[key].cx},${BASE - c.bars[key].val * HMAX}`).join(' '), key ? C.red : C.blue, 2.5);
-  const lines = [line(0), line(1)];
-  lines.forEach(l => l.node.style.opacity = 0.6);
   const leg = B.text(X0 + 2 * STEP, 82, '<span style="color:#3451b2">■</span> score for the real generator &nbsp;&nbsp; <span style="color:#d5393e">■</span> score for the prompt\'s home generator', 15, C.sub);
   const cap = B.el('caption', 0, 646, null, null, 'One balanced-seen test image  ·  five ResNet-18s trained at α = 0 … 1 (seed 0)  ·  top: each model\'s answer'); cap.style.left = '0';
   return {
@@ -48,7 +45,6 @@ SCENES.sweep = host => {
         });
         show(c.v, outBack(seg(t, d + 0.9, 0.45)), { dy: 0, scale: 0.3 });
       });
-      lines.forEach(l => l.draw(inOut(seg(t, B2 + 4 * 1.6 + 1.2, 1.4))));
       show(cap, out(seg(t, 0.8, 0.6)), { dy: 0 });
     },
   };

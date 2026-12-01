@@ -793,7 +793,6 @@ function SweepBody({ item, pool }: { item: SeenItem; pool: NonNullable<ReturnTyp
     const p = item.sweep[k], pred = argmax(p);
     return { a, cx: X0 + k * STEP, t: p[item.true], h: p[item.home], pred };
   });
-  const line = (key: 't' | 'h', dx: number) => cols.map((c) => `${c.cx + dx},${BASE - c[key] * HMAX}`).join(' ');
   const cls = pool.classes[String(item.prompt)];
 
   return (
@@ -810,8 +809,6 @@ function SweepBody({ item, pool }: { item: SeenItem; pool: NonNullable<ReturnTyp
 
       <Svg w={1200} h={500}>
         <line x1={X0 - 90} x2={X0 + 4 * STEP + 90} y1={BASE + 0.5} y2={BASE + 0.5} stroke={C.line} strokeWidth={2} />
-        <polyline points={line('t', -BW / 2 - 4)} fill="none" stroke={C.blue} strokeWidth={2.5} strokeDasharray="1" pathLength={1} className="a-draw" style={{ ['--d' as string]: '1800ms', opacity: 0.6 }} />
-        <polyline points={line('h', BW / 2 + 4)} fill="none" stroke={C.red} strokeWidth={2.5} strokeDasharray="1" pathLength={1} className="a-draw" style={{ ['--d' as string]: '1800ms', opacity: 0.6 }} />
       </Svg>
 
       {cols.map((c, k) => {
