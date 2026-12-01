@@ -34,10 +34,9 @@ const img = (id: string) => `/web/img/${id}.jpg`;
 
 /* ───────── controls under a card (shared with VizFrame) ───────── */
 
-export function Foot({ caption, paused, onToggle, onRestart }: { caption?: string; paused: boolean; onToggle: () => void; onRestart: () => void }) {
+export function Foot({ paused, onToggle, onRestart }: { caption?: string; paused: boolean; onToggle: () => void; onRestart: () => void }) {
   return (
     <div className="fig-foot">
-      <figcaption className="fig-cap">{caption}</figcaption>
       <div className="fig-ctrl">
         <button type="button" onClick={onToggle}>
           {paused ? <Play size={13} /> : <Pause size={13} />}
@@ -327,10 +326,7 @@ export function GeneratorGrid({ caption }: { caption?: string }) {
   const S = 104, G = 12, X0 = (1200 - (10 * S + 9 * G)) / 2;
   return (
     <Stage w={1200} h={330} caption={caption}>
-      <T x={600} y={18} size={22} weight={700} a="fade">One prompt, 10 generators</T>
-      <T x={600} y={52} size={15} color={C.sub} a="fade" d={100}>
-        the same prompt drawn by every model · DRAGON · 1024 × 1024
-      </T>
+      <T x={600} y={24} size={22} weight={700} a="fade">One prompt, 10 generators</T>
       {GENS.map(([key, name], k) => {
         const x = X0 + k * (S + G);
         return (

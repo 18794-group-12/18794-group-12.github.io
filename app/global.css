@@ -159,8 +159,8 @@ html > body[data-scroll-locked] {
 }
 .fig-hero h1 span { display: inline-block; white-space: pre; animation: fig-up .8s cubic-bezier(.2, .75, .25, 1) var(--d, 0ms) both; }
 
-/* under every card: caption on the left, Pause / Restart on the right */
-.fig-foot { display: flex; align-items: flex-start; gap: 16px; margin-top: .6rem; }
+/* under every card: Pause / Restart on the right */
+.fig-foot { display: flex; align-items: flex-start; justify-content: flex-end; gap: 16px; margin-top: .6rem; }
 .fig-cap { flex: 1; font-size: .8125rem; line-height: 1.5; color: var(--color-fd-muted-foreground); }
 .fig-ctrl { display: flex; gap: 6px; flex: none; }
 .fig-ctrl button {
