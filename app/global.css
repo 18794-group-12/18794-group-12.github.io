@@ -328,7 +328,8 @@ html > body[data-scroll-locked] {
 .lab-in dt { color: var(--sub); } .lab-in dd { margin: 0; font-weight: 600; word-break: break-all; }
 .lab-rn { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
 .lab-photo.crop { width: 112px; height: 112px; border: 3px solid #3451b2; flex: none; }
-.lab-col { flex: 1; min-width: 180px; display: grid; gap: 6px; align-content: start; }
+.lab-col { flex: 1; min-width: 180px; display: grid; gap: 4px; align-content: start; }
+.lab-col .lab-row { min-height: 24px; }
 .lab-probes { display: grid; gap: 10px; }
 .lab-lane { display: flex; align-items: center; gap: 14px; }
 .lab-fam { width: 110px; flex: none; font-size: 15px; font-weight: 700; }

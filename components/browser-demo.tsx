@@ -363,9 +363,6 @@ function Panel({ r, item, running }: { r: Result | null; item: Item | null; runn
                     <Bar v={r.resnet!.guess.prob![k]} t={k === final ? tone(k, truth, final) : 'rest'} />
                   </div>
                 ))}
-              <div>
-                <Pill pred={final ?? null} t={tone(final ?? null, truth, final)} />
-              </div>
             </div>
           </div>
         ) : null}
