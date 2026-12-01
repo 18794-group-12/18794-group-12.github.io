@@ -169,22 +169,24 @@ html > body[data-scroll-locked] {
 }
 .fig-ctrl button:hover { background: var(--color-fd-accent); }
 
-/* image picker above a card: three classes, five images each, scrolls sideways */
+/* image picker above a card: all classes, infinite class-snapping loop */
 .pick { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .pick-strip {
-  flex: 1; min-width: 0; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-  padding: 2px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  flex: 1; min-width: 0; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 4px 40px;
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
 }
 .pick-strip::-webkit-scrollbar { display: none; }
 .pick-group {
-  flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 6px; scroll-snap-align: start;
+  flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 6px; scroll-snap-align: center;
   border-radius: 14px; border: 1px solid var(--color-fd-border); background: var(--color-fd-card);
 }
 .pick-cls { font-size: 12px; font-weight: 700; color: var(--color-fd-foreground); }
 .pick-row { display: flex; gap: 8px; }
-.pick-item { width: 88px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pick-item { width: var(--pick-thumb, 72px); padding: 0; border: 0; background: none; cursor: pointer; }
 .pick-item img {
-  display: block; width: 88px; height: 88px; object-fit: cover; border-radius: 10px;
+  display: block; width: var(--pick-thumb, 72px); height: var(--pick-thumb, 72px); object-fit: cover; border-radius: 10px;
   outline: 3px solid transparent; outline-offset: 2px; transition: transform .15s, outline-color .15s;
 }
 .pick-item:hover img { transform: translateY(-2px); }

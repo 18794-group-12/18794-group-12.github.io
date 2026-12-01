@@ -4,7 +4,7 @@
    tools/pool.py from recorded predictions (no numbers are made up here). */
 
 import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 
 export type SeenItem = {
   id: string;
@@ -81,9 +81,6 @@ function drawAll<T extends Base>(items: T[], prefer?: (it: T) => boolean) {
   });
 }
 
-const INITIAL_GROUPS = 4;
-const LOAD_MORE_GROUPS = 4;
-
 export function Picker<T extends Base>({
   items,
   names,
@@ -100,46 +97,108 @@ export function Picker<T extends Base>({
   prefer?: (it: T) => boolean;
 }) {
   const strip = useRef<HTMLDivElement>(null);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [allGroups, setAllGroups] = useState<{ cls: string; items: T[] }[]>([]);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_GROUPS);
+  const [thumbSize, setThumbSize] = useState(72);
+
+  const nMax = allGroups.reduce((m, g) => Math.max(m, g.items.length), 1);
+
+  const scrollToGroup = useCallback((idx: number, behavior: ScrollBehavior = 'smooth') => {
+    const el = strip.current;
+    if (!el) return;
+    const card = el.children[idx] as HTMLElement | undefined;
+    if (!card) return;
+    const left = card.offsetLeft - (el.clientWidth - card.clientWidth) / 2;
+    el.scrollTo({ left, behavior });
+  }, []);
+
+  const nearestGroup = useCallback(() => {
+    const el = strip.current;
+    if (!el || !el.children.length) return 0;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < el.children.length; i++) {
+      const c = el.children[i] as HTMLElement;
+      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    return best;
+  }, []);
+
+  const recenterIfNeeded = useCallback(() => {
+    const n = allGroups.length;
+    if (!n) return;
+    const cur = nearestGroup();
+    if (cur < n || cur >= 2 * n) {
+      scrollToGroup((cur % n) + n, 'auto');
+    }
+  }, [allGroups.length, nearestGroup, scrollToGroup]);
 
   const reshuffle = () => {
     const g = drawAll(items, prefer);
     setAllGroups(g);
-    setVisibleCount(INITIAL_GROUPS);
     if (g[0]?.items[0]) onPick(g[0].items[0]);
-    strip.current?.scrollTo({ left: 0, behavior: 'smooth' });
   };
 
   // first draw happens on the client, so the server render and the first client render agree
   useEffect(reshuffle, [items]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const maybeLoadMore = () => {
+  // dynamically size thumbnails so one full class fits cleanly between the faded edges
+  useEffect(() => {
     const el = strip.current;
-    if (!el || !allGroups.length) return;
-    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 800) {
-      setVisibleCount((c) => c + LOAD_MORE_GROUPS);
-    }
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      if (!w) return;
+      const size = Math.max(44, Math.min(88, Math.floor((w - 88 - 22 - (nMax - 1) * 8) / nMax)));
+      setThumbSize(size);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [nMax]);
+
+  // center on the first class in the middle cycle when the class list changes
+  useEffect(() => {
+    if (!allGroups.length) return;
+    const id = requestAnimationFrame(() => scrollToGroup(allGroups.length, 'auto'));
+    return () => cancelAnimationFrame(id);
+  }, [allGroups, scrollToGroup]);
+
+  const onScroll = () => {
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(recenterIfNeeded, 320);
   };
 
-  const scroll = (dx: number) => {
-    if (dx > 0) maybeLoadMore();
-    strip.current?.scrollBy({ left: dx, behavior: 'smooth' });
+  const step = (delta: number) => {
+    if (!allGroups.length) return;
+    recenterIfNeeded();
+    const cur = nearestGroup();
+    const next = Math.max(0, Math.min(allGroups.length * 3 - 1, cur + delta));
+    scrollToGroup(next, 'smooth');
   };
 
+  // 3 cycles for seamless infinite scrolling left and right; images stay lazy-loaded
   const rendered = allGroups.length
-    ? Array.from({ length: visibleCount }, (_, idx) => ({
-        key: `${Math.floor(idx / allGroups.length)}-${allGroups[idx % allGroups.length].cls}`,
-        group: allGroups[idx % allGroups.length],
-      }))
+    ? [0, 1, 2].flatMap((cycle) => allGroups.map((group) => ({ key: `${cycle}-${group.cls}`, group })))
     : [];
 
   return (
     <div className="pick not-prose">
-      <button type="button" className="pick-btn" onClick={() => scroll(-420)} aria-label="Scroll left">
+      <button type="button" className="pick-btn" onClick={() => step(-1)} aria-label="Previous class">
         <ChevronLeft size={16} />
       </button>
-      <div ref={strip} className="pick-strip" onScroll={maybeLoadMore}>
+      <div
+        ref={strip}
+        className="pick-strip"
+        onScroll={onScroll}
+        style={{ '--pick-thumb': `${thumbSize}px` } as CSSProperties}
+      >
         {rendered.map(({ key, group: g }) => (
           <div key={key} className="pick-group">
             <span className="pick-cls">{g.cls}</span>
@@ -161,7 +220,7 @@ export function Picker<T extends Base>({
           </div>
         ))}
       </div>
-      <button type="button" className="pick-btn" onClick={() => scroll(420)} aria-label="Scroll right">
+      <button type="button" className="pick-btn" onClick={() => step(1)} aria-label="Next class">
         <ChevronRight size={16} />
       </button>
       <button type="button" className="pick-btn" onClick={reshuffle} aria-label="Shuffle classes" title="Shuffle classes">
