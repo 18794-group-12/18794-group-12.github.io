@@ -425,8 +425,7 @@ function AlphaBody() {
 
   return (
     <>
-      <El x={600 - 330} y={16} w={660} h={44} a="fade" className="fig-alpha">
-        <span>α</span>
+      <El x={600 - 340} y={16} w={680} h={44} a="fade" className="fig-alpha">
         {pool.alpha.map((x, i) => (
           <button
             key={x.alpha}
@@ -438,7 +437,7 @@ function AlphaBody() {
               setTick((t) => t + 1);
             }}
           >
-            {x.alpha}
+            α = {x.alpha}
           </button>
         ))}
       </El>

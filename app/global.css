@@ -207,7 +207,7 @@ html > body[data-scroll-locked] {
 .fig-verdict.other { color: #67676c; border-color: #c2c2c4; background: #f6f6f7; }
 
 /* α steps and training samples */
-.fig-alpha { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 16px; border-radius: 999px; background: #ebebef; }
+.fig-alpha { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: #ebebef; }
 .fig-alpha span { font-size: 20px; font-weight: 700; font-style: italic; margin-right: 6px; color: #3c3c43; }
 .fig-alpha button {
   flex: 1; height: 36px; border: 0; border-radius: 999px; background: transparent; color: #67676c; cursor: pointer;
