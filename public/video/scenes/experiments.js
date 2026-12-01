@@ -11,7 +11,7 @@ SCENES.filters = host => {
   const caps = [
     'Bars: balanced-seen accuracy, mean of 3 runs  ·  ✓ ✗: this image under each filter  ·  dashed line = 10% chance',
     'Grayscale <b>73.2</b>, high-pass <b>79.5</b>: colour and content are not needed',
-    'Blur σ = 4 <b style="color:#dc2626">39.9</b>, σ = 16 <b style="color:#dc2626">25.8</b>: remove the fine detail and the signal is gone',
+    'Blur σ = 4 <b style="color:#3c3c43">39.9</b>, σ = 16 <b style="color:#3c3c43">25.8</b>: remove the fine detail and the signal is gone',
   ].map(s => { const c = B.el('caption', 0, 646, null, null, s); c.style.left = '0'; return c; });
   return {
     render(t) {
@@ -37,14 +37,14 @@ SCENES.crops = host => {
   const photo = B.img(`${POOL}seen/${it.id}.jpg`, IX, IY, L, L, 14);
   const mark = B.el('cropmark', 0, 0, 0, 0);
   const sv = B.svg();
-  const l1 = B.shape(sv, 'line', { stroke: '#ef4444', 'stroke-width': 1.5, opacity: 0.55 });
-  const l2 = B.shape(sv, 'line', { stroke: '#ef4444', 'stroke-width': 1.5, opacity: 0.55 });
+  const l1 = B.shape(sv, 'line', { stroke: '#3451b2', 'stroke-width': 1.5, opacity: 0.55 });
+  const l2 = B.shape(sv, 'line', { stroke: '#3451b2', 'stroke-width': 1.5, opacity: 0.55 });
   const view = B.el('cview', VX, VY, L, L, `<canvas width="${L * 2}" height="${L * 2}"></canvas>`);
   const cv = view.querySelector('canvas');
   const size = B.text(VX + L / 2, VY + L + 14, '', 16, C.sub);
 
   const rows = CROPS.map((c, k) => {
-    const y = 160 + k * 104, acc = it.acc[k], tone = acc < 50 ? C.red : C.blue;
+    const y = 160 + k * 104, acc = it.acc[k], tone = C.blue;
     const hi = B.el('chi', 850, y - 6, 400, 96);
     const th = B.el('cthumb', 860, y, 84, 84, '<canvas width="168" height="168"></canvas>');
     B.text(962, y + 8, c.label, 18, C.ink, 700, 'l');

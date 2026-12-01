@@ -1,110 +1,86 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Slides 素材预览</title>
+<title>Slide assets preview</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
-  body { display: flex; font-family: Arial, "PingFang SC", sans-serif; color: #24292f; background: #eceef2; }
-  nav { width: 230px; flex: none; background: #fff; border-right: 1px solid #dde1e7; overflow-y: auto; padding: 8px; }
+  body { display: flex; font-family: "Google Sans Local", Arial, sans-serif; color: #3c3c43; background: #ebebef; }
+  nav { width: 230px; flex: none; background: #fff; border-right: 1px solid #e2e2e3; overflow-y: auto; padding: 8px; }
   nav button { display: block; width: 100%; text-align: left; background: none; border: 2px solid transparent; border-radius: 9px; padding: 7px; cursor: pointer; font: inherit; }
-  nav button:hover { background: #f4f6f9; }
-  nav button.cur { border-color: #2f6fd6; background: #eef4fc; }
-  nav img { display: block; width: 100%; height: 76px; object-fit: contain; background: #fff; border: 1px solid #e6e9ee; border-radius: 5px; }
+  nav button:hover { background: #f6f6f7; }
+  nav button.cur { border-color: #3451b2; background: #e9eaff; }
+  nav img { display: block; width: 100%; height: 76px; object-fit: contain; background: #fff; border: 1px solid #e2e2e3; border-radius: 5px; }
   nav span { display: block; font-size: 13px; margin-top: 5px; }
-  nav em { font-style: normal; font-size: 11px; color: #6b727c; margin-left: 6px; }
   main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
   #view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff; border-radius: 10px; padding: 16px; display: flex; align-items: center; justify-content: center; }
   #view.live { padding: 0; background: transparent; }
   #view img { width: 100%; height: 100%; object-fit: contain; }
-  footer { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #6b727c; flex-wrap: wrap; }
-  footer b { color: #24292f; font-size: 15px; }
-  footer button, footer a { font: inherit; color: #24292f; background: #fff; border: 1px solid #dde1e7; border-radius: 7px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+  footer { display: flex; align-items: center; gap: 14px; font-size: 13px; color: #67676c; flex-wrap: wrap; }
+  footer b { color: #3c3c43; font-size: 15px; }
   [hidden] { display: none !important; }
 </style>
-<link rel="stylesheet" href="batches.css?v=4">
-<link rel="stylesheet" href="flows.css?v=4">
+<link rel="stylesheet" href="batches.css?v=8">
+<link rel="stylesheet" href="flows.css?v=8">
 </head>
 <body>
 <nav id="list"></nav>
 <main>
   <div id="view"><img id="big" alt=""></div>
-  <footer>
-    <b id="name"></b><span id="info"></span><span style="flex:1"></span>
-    <button id="pause" hidden>暂停</button>
-    <button id="replay">从头播放</button>
-    <a id="open" target="_blank">打开文件</a>
-  </footer>
+  <footer><b id="name"></b><span id="info"></span></footer>
 </main>
-<script src="stage.js?v=4"></script>
-<script src="batches.data.js?v=4"></script>
-<script src="batches.js?v=4"></script>
-<script src="flows.data.js?v=4"></script>
-<script src="flows.js?v=4"></script>
+<script src="stage.js?v=8"></script>
+<script src="batches.data.js?v=8"></script>
+<script src="batches.js?v=8"></script>
+<script src="flows.data.js?v=8"></script>
+<script src="flows.js?v=8"></script>
 <script>
-// [slide number, label, file]  ·  'live:name' = animation drawn in the page (exported to a GIF by tools/export_gif.mjs)
+// Only GIFs are kept (2026-12-01); the static pictures can be rebuilt with tools/stills.py, dataset.py, method_figure.py.
+// [slide number, short tag (shown in the list), name (shown under the picture), file]
+// 'live:name' = animation drawn in the page; tools/make_gifs.sh exports it to the GIF in LIVE. Click the picture to pause.
 const ITEMS = [
-  [1, '标题图片条', 'p01-title-strip.png'],
-  [2, '识别流水线', 'live:batches'],
-  [3, '两种猜法', 'p03-two-ways.png'],
-  [4, '数据集', 'p-dataset.png'],
-  [5, 'α=0 和 α=1 的训练图', 'p04-alpha-examples.png'],
-  [6, '方法① ResNet 流动', 'live:resnet'],
-  [6, '方法② 滤波流动', 'live:filters'],
-  [6, '方法③ 表征流动', 'live:probes'],
-  [8, '被内容带偏的例子', 'p07-follows-content.png'],
-  [9, '滤波切换', 'p08-filters.gif'],
-  [10, '裁剪缩小', 'p09-crops.gif'],
+  [2, '', 'Attribution pipeline', 'live:batches'],
+  [6, 'Method 1', 'ResNet flow', 'live:resnet'],
+  [6, 'Method 2', 'filter flow', 'live:filters'],
+  [6, 'Method 3', 'probe flow', 'live:probes'],
+  [10, '', 'Smaller and smaller crops', 'p09-crops.gif'],
 ];
-// gif: the exported copy for Google Slides  ·  note: what the picture no longer says, for the slide text or speaker notes
 const LIVE = {
-  batches: { mount: h => mountBatches(h), gif: 'p02-batches.gif', note: '3 个题材 × 10 个生成器 = 30 张测试图 · 真实的 α=0 模型分数，24/30 判对（同一模型在 1,600 张上 77.3%）' },
-  resnet: { mount: h => mountResnet(h), gif: 'p05-resnet.gif', note: 'ImageNet 预训练、全部层微调 · 测试用中心裁剪 · 立体特征块是示意' },
-  filters: { mount: h => mountFilters(h), gif: 'p05-filters.gif', note: 'balanced-seen 测试集，3 次平均 · 虚线 = 10% 随机水平' },
-  probes: { mount: h => mountProbes(h), gif: 'p05-probes.gif', note: '冻结编码器 + linear probe · novel-prompt 3,000 张 · 一次划分一个种子' },
+  batches: { mount: h => mountBatches(h), gif: 'p02-batches.gif' },
+  resnet: { mount: h => mountResnet(h), gif: 'p05-resnet.gif' },
+  filters: { mount: h => mountFilters(h), gif: 'p05-filters.gif' },
+  probes: { mount: h => mountProbes(h), gif: 'p05-probes.gif' },
 };
 const $ = id => document.getElementById(id);
 const liveName = file => file.startsWith('live:') ? file.slice(5) : null;
-const thumb = file => liveName(file) ? `assets/poster-${liveName(file)}.png?v=4` : `assets/${file}?v=4`;
-const kind = file => liveName(file) ? '动画' : file.endsWith('.gif') ? 'GIF' : '图';
-const pageName = page => typeof page === 'number' ? `第 ${page} 页` : `${page}页`;
+const thumb = file => `assets/${liveName(file) ? LIVE[liveName(file)].gif : file}?v=8`;
+const short = (page, tag) => `Slide ${page}` + (tag ? ` · ${tag}` : '');
 let cur = 0, live = null;
 
 function show(k) {
   cur = (k + ITEMS.length) % ITEMS.length;
-  const [page, label, file] = ITEMS[cur], name = liveName(file);
+  const [page, tag, label, file] = ITEMS[cur], name = liveName(file);
   if (live) { live.destroy(); live = null; }
   $('view').classList.toggle('live', !!name);
   $('big').hidden = !!name;
-  $('pause').hidden = !name;
-  $('replay').hidden = !(name || file.endsWith('.gif'));
-  $('name').textContent = `${pageName(page)} · ${label}`;
+  $('name').textContent = `${short(page, tag)} · ${label}`;
+  $('info').textContent = '';
   if (name) {
     $('big').removeAttribute('src');
     live = LIVE[name].mount($('view'));
-    live.onchange = paused => { $('pause').textContent = paused ? '继续' : '暂停'; };
-    $('pause').textContent = '暂停';
-    $('open').href = `assets/${LIVE[name].gif}`;
-    $('open').textContent = '打开 GIF';
-    $('info').textContent = `${live.view.w} × ${live.view.h}  ·  ${LIVE[name].note}  ·  点画面可暂停`;
+    $('info').textContent = `${live.view.w} × ${live.view.h}`;
   } else {
-    $('big').src = $('open').href = `assets/${file}?v=4`;
-    $('open').textContent = '打开文件';
+    $('big').src = `assets/${file}?v=8`;
   }
   [...$('list').children].forEach((b, i) => b.classList.toggle('cur', i === cur));
   $('list').children[cur].scrollIntoView({ block: 'nearest' });
   location.replace(`#${cur + 1}`);
 }
-$('big').onload = () => { if (!live) $('info').textContent = `${ITEMS[cur][2]}  ·  ${$('big').naturalWidth} × ${$('big').naturalHeight}`; };
-$('pause').onclick = () => { $('pause').textContent = live.toggle() ? '继续' : '暂停'; };
-$('replay').onclick = () => {
-  if (live) { live.restart(); $('pause').textContent = '暂停'; return; }
-  const src = $('big').getAttribute('src'); $('big').src = ''; setTimeout(() => { $('big').src = src; }, 30);
-};
-ITEMS.forEach(([page, label, file], k) => {
+$('big').onload = () => { if (!live) $('info').textContent = `${$('big').naturalWidth} × ${$('big').naturalHeight}`; };
+ITEMS.forEach(([page, tag, label, file], k) => {
   const b = document.createElement('button');
-  b.innerHTML = `<img src="${thumb(file)}" alt=""><span>${pageName(page)} · ${label}<em>${kind(file)}</em></span>`;
+  b.innerHTML = `<img src="${thumb(file)}" alt=""><span>${short(page, tag)}</span>`;
   b.onclick = () => show(k);
   $('list').append(b);
 });

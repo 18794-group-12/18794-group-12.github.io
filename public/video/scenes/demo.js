@@ -1,11 +1,11 @@
-/* Chapter 6 · the live demo (a real-time capture of the Gradio app, clips/demo.mp4) and the end card.
+/* Chapter 6 · the live demo (a real-time capture of the in-browser Demo page, clips/demo.mp4) and the end card.
    tools/record_demo.mjs writes clips/demo.json with the moments to caption ({t, text}). */
 (() => {
 const { seg, out, outBack, C, IMG, builder, show } = V;
 
 SCENES.demo = (host, s) => {
   const B = builder(host);
-  const win = B.el('window', 90, 74, 1100, 560, '<div class="bar"><i style="left:14px;background:#ff5f57"></i><i style="left:34px;background:#febc2e"></i><i style="left:54px;background:#28c840"></i><span>127.0.0.1:7860 · live demo</span></div>');
+  const win = B.el('window', 90, 74, 1100, 560, '<div class="bar"><i style="left:14px;background:#929295"></i><i style="left:34px;background:#c2c2c4"></i><i style="left:54px;background:#e2e2e3"></i><span>18794-group-12.github.io/demo · live demo</span></div>');
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true; v.preload = 'auto';
   v.src = new URL(s.clip, location.href).href;
@@ -23,7 +23,7 @@ SCENES.demo = (host, s) => {
       if (exact) await loaded;
       show(win, out(seg(t, 0.2, 0.6)), { dy: 18 });
       const m = marks.filter(x => x.t <= t).pop();
-      cap.innerHTML = m ? m.text : 'The Gradio app on this laptop: every model behind the results runs on the picked image';
+      cap.innerHTML = m ? m.text : 'The in-browser demo: every model behind the results runs on the picked image';
       show(cap, out(seg(t, 0.8, 0.6)), { dy: 0 });
       if (v.error || (!ok && !exact)) return;
       if (exact && v.readyState < 2) await new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 5000); });

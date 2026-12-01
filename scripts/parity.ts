@@ -1,5 +1,5 @@
 /* Check the in-browser pipeline against Python, pixel by pixel and prediction by prediction.
-   Reference data: project/gradio/dump_parity.py.
+   Reference data: tools/dump_parity.py.
    Usage: node scripts/parity.ts <dump_dir>        (Node 24 runs TypeScript directly) */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

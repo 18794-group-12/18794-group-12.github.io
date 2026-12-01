@@ -64,7 +64,7 @@ SCENES.overview = host => {
     p: BA.img(`${POOL}seen/${x.id}.jpg`, LX + k * (S + 18), 218, S),
     n: BA.el('pill blue', LX + k * (S + 18) + S / 2 - 60, 404, 120, null, D.names[x.true]),
   }));
-  const lnote = BA.text(320, 470, 'the model reads <b style="color:#1f2430">how</b> each generator draws', 18, C.sub);
+  const lnote = BA.text(320, 470, 'the model reads <b style="color:#3c3c43">how</b> each generator draws', 18, C.sub);
   const rt = BA.text(960, 112, 'Shortcut', 32, C.red, 700), rs = BA.text(960, 158, 'at α = 1, the content gives it away', 17, C.sub);
   const R = 126, RX = 690;
   const train = D.twoWays.train.map((id, k) => BA.img(`${POOL}seen/${id}_t.jpg`, RX + k * (R + 10), 240, R));
@@ -72,7 +72,7 @@ SCENES.overview = host => {
   const arr = BA.path(sv, 'M1104 303 H1150', C.red, 4), head = BA.path(sv, 'M1138 291 L1152 303 L1138 315', C.red, 4);
   const verdict = BA.el('verdict no', 1160, 283, 92, null, D.names[D.twoWays.home]);
   const rnote = BA.text(RX + (3 * R + 20) / 2, 400, `only ${D.names[D.twoWays.home]} drew “${D.twoWays.cls}” in training`, 17, C.sub);
-  const rnote2 = BA.text(960, 470, 'the model reads <b style="color:#1f2430">what</b> is in the picture', 18, C.sub);
+  const rnote2 = BA.text(960, 470, 'the model reads <b style="color:#3c3c43">what</b> is in the picture', 18, C.sub);
   const q = BA.text(640, 548, 'Both give the right answer on a test set that looks like training. Only one is real.', 19, C.ink, 600);
 
   // (b) method map: Data → Transform → Model → Test
@@ -89,7 +89,7 @@ SCENES.overview = host => {
     [['Confounded-seen', 160, 'blue'], ['Balanced-seen', 1600, 'green'], ['Novel-prompt', 3000, 'grey']]
       .map(([n, c, tone]) => `<div class="tcard ${tone}"><b>${n}</b><em>${c.toLocaleString('en')} images</em></div>`).join(''),
   ].map((html, k) => BM.el('mpanel', xs[k], Y, W, H, html));
-  const mq = BM.text(640, 530, 'Question: does the model read the <span style="color:#3b82f6">fingerprint</span>, or the <span style="color:#dc2626">prompt</span>?', 24, C.ink, 700);
+  const mq = BM.text(640, 530, 'Question: does the model read the <span style="color:#3451b2">fingerprint</span>, or the <span style="color:#d5393e">prompt</span>?', 24, C.ink, 700);
 
   return {
     render(t) {

@@ -8,7 +8,7 @@ window.V = (() => {
   const out = x => 1 - (1 - x) ** 3;
   const outBack = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
   const lerp = (a, b, p) => a + (b - a) * p;
-  const C = { ink: '#1f2430', sub: '#6b7280', line: '#d9dde4', soft: '#f1f2f5', blue: '#3b82f6', violet: '#8b5cf6', green: '#16a34a', red: '#dc2626', orange: '#d9822b' };
+  const C = { ...window.PAL, sub: window.PAL.muted, red: window.PAL.warm };
   const NS = 'http://www.w3.org/2000/svg';
   const IMG = '/web/img/', POOL = '/web/pool/';
 
@@ -41,7 +41,7 @@ window.V = (() => {
       svg() {
         const s = document.createElementNS(NS, 'svg');
         s.setAttribute('class', 'layer'); s.setAttribute('width', 1280); s.setAttribute('height', 720);
-        s.innerHTML = '<defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>';
+        s.innerHTML = '<defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3451b2"/><stop offset="1" stop-color="#3451b2"/></linearGradient></defs>';
         host.append(s); return s;
       },
       shape(svg, tag, attrs) {

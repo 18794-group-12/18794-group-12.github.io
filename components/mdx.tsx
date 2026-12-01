@@ -4,7 +4,6 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { VizFrame } from './viz-frame';
-import { LiveDemo } from './live-demo';
 import { BrowserDemo } from './browser-demo';
 import {
   AccuracyCurve,
@@ -27,7 +26,6 @@ export function getMDXComponents(components?: MDXComponents) {
     Tabs,
     Tab,
     VizFrame,
-    LiveDemo,
     BrowserDemo,
     Question,
     GeneratorGrid,

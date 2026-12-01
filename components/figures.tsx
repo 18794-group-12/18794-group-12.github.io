@@ -2,7 +2,7 @@
 
 /* HTML figures for the demo site. Every figure is laid out on a fixed design canvas (like the live
    animations in public/slide-assets) and scaled to the column width, so all pictures share one look:
-   Google Sans, the same ink / blue / violet / green / red tokens, rounded photos, pill badges.
+   Google Sans, the same ink / indigo / warm red tokens, rounded photos, pill badges.
    Figures with real per-image results take an image from a Picker above the card (components/pool.tsx);
    Pause / Restart sit under the card so they never cover the picture. */
 
@@ -21,14 +21,13 @@ import {
 import { argmax, Picker, shuffled, src, usePool, type SeenItem } from './pool';
 
 export const C = {
-  ink: '#1f2430',
-  sub: '#6b7280',
-  line: '#d9dde4',
-  track: '#f1f2f5',
-  blue: '#3b82f6',
-  violet: '#8b5cf6',
-  green: '#16a34a',
-  red: '#dc2626',
+  ink: '#3c3c43',
+  sub: '#67676c',
+  line: '#e2e2e3',
+  track: '#ebebef',
+  blue: '#3451b2',
+  blueLight: '#7085d9',
+  red: '#d5393e',
 };
 
 const img = (id: string) => `/web/img/${id}.jpg`;
@@ -262,7 +261,7 @@ function Wire({ d, delay = 0, beads = 0, color = 'url(#figGrad)' }: { d: string;
       {on && beads ? (
         <g className="a-fade" style={{ ['--d' as string]: `${delay + 700}ms` }}>
           {Array.from({ length: beads }, (_, i) => (
-            <circle key={i} r={4.5} fill={C.violet}>
+            <circle key={i} r={4.5} fill={C.blue}>
               <animateMotion dur="1.8s" repeatCount="indefinite" path={d} begin={`${-(i * 1.8) / beads}s`} />
             </circle>
           ))}
@@ -278,7 +277,7 @@ function Svg({ w, h, children }: { w: number; h: number; children: ReactNode }) 
       <defs>
         <linearGradient id="figGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={C.blue} />
-          <stop offset="1" stopColor={C.violet} />
+          <stop offset="1" stopColor={C.blue} />
         </linearGradient>
       </defs>
       {children}
@@ -301,7 +300,7 @@ const GENS = [
 
 /* blue at α = 0 → red at α = 1 */
 const alphaColor = (a: number) => {
-  const from = [59, 130, 246], to = [220, 38, 38];
+  const from = [52, 81, 178], to = [213, 57, 62];
   return `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * a)).join(',')})`;
 };
 
@@ -669,7 +668,7 @@ function CropBody({ item }: { item: SeenItem }) {
       <Photo url={src('seen', item.id)} x={IX} y={IY} s={L} />
       <El x={bx} y={by} w={box} h={box} className="fig-cropmark" style={{ opacity: step < 0 ? 0 : 1 }} />
       <Svg w={1200} h={470}>
-        <g stroke="#ef4444" strokeWidth={1.5} opacity={step < 0 ? 0 : 0.55}>
+        <g stroke="#3451b2" strokeWidth={1.5} opacity={step < 0 ? 0 : 0.55}>
           <line x1={bx + box} y1={by} x2={VX} y2={VY} />
           <line x1={bx + box} y1={by + box} x2={VX} y2={VY + L} />
         </g>
@@ -683,7 +682,7 @@ function CropBody({ item }: { item: SeenItem }) {
 
       {CROPS.map((c, k) => {
         const done = step >= k;
-        const tone = c.acc < 50 ? C.red : C.blue;
+        const tone = C.blue;
         const y = 56 + k * 98;
         return (
           <div key={c.label}>
@@ -815,7 +814,7 @@ function SweepBody({ item, pool }: { item: SeenItem; pool: NonNullable<ReturnTyp
 
       <Svg w={1200} h={500}>
         <line x1={X0 - 90} x2={X0 + 4 * STEP + 90} y1={BASE + 0.5} y2={BASE + 0.5} stroke={C.line} strokeWidth={2} />
-        <polyline points={line('t', -BW / 2 - 4)} fill="none" stroke={C.green} strokeWidth={2.5} strokeDasharray="1" pathLength={1} className="a-draw" style={{ ['--d' as string]: '1800ms', opacity: 0.6 }} />
+        <polyline points={line('t', -BW / 2 - 4)} fill="none" stroke={C.blue} strokeWidth={2.5} strokeDasharray="1" pathLength={1} className="a-draw" style={{ ['--d' as string]: '1800ms', opacity: 0.6 }} />
         <polyline points={line('h', BW / 2 + 4)} fill="none" stroke={C.red} strokeWidth={2.5} strokeDasharray="1" pathLength={1} className="a-draw" style={{ ['--d' as string]: '1800ms', opacity: 0.6 }} />
       </Svg>
 
@@ -828,7 +827,7 @@ function SweepBody({ item, pool }: { item: SeenItem; pool: NonNullable<ReturnTyp
               {pool.names[c.pred]}
             </El>
             {[
-              ['t', c.t, C.green, -BW / 2 - 4],
+              ['t', c.t, C.blue, -BW / 2 - 4],
               ['h', c.h, C.red, BW / 2 + 4],
             ].map(([key, v, color, dx]) => (
               <div key={key as string}>
@@ -873,9 +872,9 @@ function CurveBody({ pool }: { pool: NonNullable<ReturnType<typeof usePool>> }) 
   const x = (a: number) => X0 + a * (X1 - X0);
   const y = (v: number) => Y0 - ((v - LO) / (HI - LO)) * (Y0 - Y1);
   const series = [
-    { key: 'test_confounded', name: 'Confounded-seen', color: C.blue },
-    { key: 'test_clean_seen', name: 'Balanced-seen', color: C.green },
-    { key: 'test_novel', name: 'Novel-prompt', color: '#6b7280' },
+    { key: 'test_confounded', name: 'Confounded-seen', color: C.blueLight },
+    { key: 'test_clean_seen', name: 'Balanced-seen', color: C.blue },
+    { key: 'test_novel', name: 'Novel-prompt', color: '#67676c' },
   ] as const;
   // end labels, pushed at least 30 px apart so close lines stay readable
   const ends = series
@@ -888,7 +887,7 @@ function CurveBody({ pool }: { pool: NonNullable<ReturnType<typeof usePool>> }) 
     <>
       <Svg w={1200} h={440}>
         {[50, 60, 70, 80, 90, 100].map((v) => (
-          <line key={v} x1={X0 - 10} x2={X1 + 10} y1={y(v)} y2={y(v)} stroke="#eef0f4" strokeWidth={1.5} />
+          <line key={v} x1={X0 - 10} x2={X1 + 10} y1={y(v)} y2={y(v)} stroke="#f6f6f7" strokeWidth={1.5} />
         ))}
         {series.map((s, i) => (
           <polyline

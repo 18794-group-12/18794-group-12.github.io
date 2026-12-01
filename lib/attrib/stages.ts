@@ -1,4 +1,4 @@
-/* What runs in each stage of the in-browser demo (mirrors project/gradio/pipeline.py). */
+/* What runs in each stage of the in-browser demo (mirrors tools/pipeline.py). */
 
 export const NAMES = ['SD 3', 'SDXL', 'Flux.1', 'PixArt-α', 'Kandinsky', 'Kolors', 'IF', 'SD Cascade', 'Lumina', 'Hyper-SD'];
 export const KEYS = ['sd_3', 'sdxl', 'flux_1', 'pixart_alpha', 'kandinsky', 'kolors', 'if', 'sd_cascade', 'lumina', 'hyper_sd'];

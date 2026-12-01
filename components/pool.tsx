@@ -1,7 +1,7 @@
 'use client';
 
 /* The image pool behind the pickers: public/web/pool.json, written by
-   project/3-final/slide-assets/tools/pool.py from recorded predictions (no numbers are made up here). */
+   tools/pool.py from recorded predictions (no numbers are made up here). */
 
 import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

@@ -13,14 +13,13 @@ stage.innerHTML = `
   <svg class="layer" width="1280" height="720">
     <defs>
       <linearGradient id="grad" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#3b82f6" stop-opacity="0"/><stop offset=".25" stop-color="#3b82f6"/>
-        <stop offset=".7" stop-color="#8b5cf6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+        <stop offset="0" stop-color="${PAL.blue}" stop-opacity="0"/><stop offset=".25" stop-color="${PAL.blue}"/>
+        <stop offset=".7" stop-color="${PAL.blue}"/><stop offset="1" stop-color="${PAL.blue}" stop-opacity="0"/>
       </linearGradient>
-      <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
     </defs>
-    <rect id="frameBox" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <rect id="border" fill="none" stroke="url(#borderGrad)" stroke-width="3.5" stroke-linecap="round" pathLength="100"/>
-    <path id="beamBase" fill="none" stroke="#a3a3a3" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/>
+    <rect id="frameBox" fill="none" stroke="${PAL.line}" stroke-width="2"/>
+    <rect id="border" fill="none" stroke="${PAL.blue}" stroke-width="3.5" stroke-linecap="round" pathLength="100"/>
+    <path id="beamBase" fill="none" stroke="${PAL.border}" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
     <path id="beam" fill="none" stroke="url(#grad)" stroke-width="3.5" stroke-linecap="round"/>
   </svg>
   <div id="slots"></div>
@@ -97,7 +96,7 @@ function renderAt(t) {
   $('border').style.display = busy ? 'block' : 'none';
   $('border').setAttribute('stroke-dasharray', '24 76');
   $('border').setAttribute('stroke-dashoffset', `${-((t * 170) % 100)}`);
-  $('frameBox').setAttribute('stroke', deciding ? (ok ? '#4ade80' : '#f87171') : '#e5e5e5');
+  $('frameBox').setAttribute('stroke', deciding ? (ok ? PAL.blue2 : PAL.warm2) : PAL.line);
   $('frameBox').setAttribute('stroke-width', deciding ? '4' : '2');
 
   /* under the current image: right, or what it really was */
@@ -113,7 +112,7 @@ function renderAt(t) {
     col.hi.style.opacity = win ? 1 : 0;
     col.hi.className = `hi ${ok ? 'ok' : 'no'}`;
     col.fill.style.height = `${v * 100}%`;
-    col.fill.className = `fill${win ? ' win' : ''}`;
+    col.fill.className = `fill${win ? (ok ? ' win' : ' win no') : ''}`;
     col.num.textContent = phase.grow > 0 && it.prob[c] >= 0.01 ? `${Math.round(v * 100)}%` : '';
     col.num.style.top = `${BASE - Math.max(v * BARH, 0) - 25}px`;
     col.num.classList.toggle('win', win);
@@ -144,7 +143,7 @@ function renderAt(t) {
     slot.cap.textContent = item && !good ? `actually ${D.names[item.true]}` : '';
     if (!item) return;
     setSrc(slot.img, item.img);
-    slot.img.style.boxShadow = `0 0 0 3px ${good ? '#16a34a' : '#dc2626'}`;
+    slot.img.style.boxShadow = `0 0 0 3px ${good ? PAL.blue : PAL.warm}`;
     slot.dot.style.background = good ? 'var(--ok)' : 'var(--no)';
     slot.dot.innerHTML = icon(good);
   });
@@ -157,7 +156,7 @@ function renderAt(t) {
     setSrc(flyer, it.img);
     Object.assign(flyer.style, {
       left: `${cx - size / 2}px`, top: `${cy - size / 2}px`, width: `${size}px`, height: `${size}px`,
-      boxShadow: `0 0 0 3px ${ok ? '#16a34a' : '#dc2626'},0 ${10 * (1 - e)}px ${24 * (1 - e)}px rgba(0,0,0,.25)`,
+      boxShadow: `0 0 0 3px ${ok ? PAL.blue : PAL.warm},0 ${10 * (1 - e)}px ${24 * (1 - e)}px rgba(0,0,0,.25)`,
     });
   }
 }

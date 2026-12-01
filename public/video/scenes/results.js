@@ -18,7 +18,7 @@ SCENES.sweep = host => {
     const p = it.probs[k], pred = argmax(p), cx = X0 + k * STEP;
     const tone = pred === it.true ? 'ok' : pred === it.home ? 'no' : 'other';
     const v = B.el(`verdict ${tone}`, cx - 72, 120, 144, null, D.names[pred]); v.style.fontSize = '16px';
-    const bars = [[p[it.true], C.green, -BW / 2 - 4], [p[it.home], C.red, BW / 2 + 4]].map(([val, color, dx]) => {
+    const bars = [[p[it.true], C.blue, -BW / 2 - 4], [p[it.home], C.red, BW / 2 + 4]].map(([val, color, dx]) => {
       const h = Math.max(3, val * HMAX);
       const b = B.el('bar', cx + dx - BW / 2, BASE - h, BW, h); b.style.background = color; b.style.transformOrigin = '50% 100%';
       const n = B.text(cx + dx, BASE - h - 24, `${Math.round(val * 100)}%`, 15, color, 700);
@@ -27,10 +27,10 @@ SCENES.sweep = host => {
     const lab = B.text(cx, BASE + 14, `α = ${a}`, 19, C.ink, 700);
     return { v, bars, lab };
   });
-  const line = key => B.path(sv, cols.map((c, k) => `${k ? 'L' : 'M'}${c.bars[key].cx},${BASE - c.bars[key].val * HMAX}`).join(' '), key ? C.red : C.green, 2.5);
+  const line = key => B.path(sv, cols.map((c, k) => `${k ? 'L' : 'M'}${c.bars[key].cx},${BASE - c.bars[key].val * HMAX}`).join(' '), key ? C.red : C.blue, 2.5);
   const lines = [line(0), line(1)];
   lines.forEach(l => l.node.style.opacity = 0.6);
-  const leg = B.text(X0 + 2 * STEP, 82, '<span style="color:#16a34a">■</span> score for the real generator &nbsp;&nbsp; <span style="color:#dc2626">■</span> score for the prompt\'s home generator', 15, C.sub);
+  const leg = B.text(X0 + 2 * STEP, 82, '<span style="color:#3451b2">■</span> score for the real generator &nbsp;&nbsp; <span style="color:#d5393e">■</span> score for the prompt\'s home generator', 15, C.sub);
   const cap = B.el('caption', 0, 646, null, null, 'One balanced-seen test image  ·  five ResNet-18s trained at α = 0 … 1 (seed 0)  ·  top: each model\'s answer'); cap.style.left = '0';
   return {
     render(t) {
@@ -61,7 +61,7 @@ SCENES.takeaways = host => {
   const cur = D.curve;
   const cards = [
     { n: `${f['High-pass']}%`, k: 'with a high-pass filter', m: 'The traces are real, and they live in high frequencies', d: `Blur drops accuracy to ${f['Blur σ=16']}%; a 32 px crop to 21.8%.`, c: C.blue },
-    { n: `${D.probes.clip[1]} → ${D.probes.clip[3]}`, k: 'CLIP block 6 → final layer', m: 'Frozen encoders keep them only in the middle layers', d: 'The final layer keeps the meaning and throws the traces away.', c: C.violet },
+    { n: `${D.probes.clip[1]} → ${D.probes.clip[3]}`, k: 'CLIP block 6 → final layer', m: 'Frozen encoders keep them only in the middle layers', d: 'The final layer keeps the meaning and throws the traces away.', c: C.blue },
     { n: `${cur.test_confounded[4].mean} vs ${cur.test_clean_seen[4].mean}`, k: 'confounded vs balanced, α = 1', m: 'Confounded data teaches the prompt, and hides it', d: 'A test set confounded the same way rewards the shortcut. Test on balanced and novel prompts.', c: C.red },
   ].map((x, k) => {
     const el = B.el('take', 70 + k * 390, 200, 360, null,

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>video</title>
 <!-- the slide-assets animations use paths relative to their own folder -->
-<base href="/slide-assets/">
+<base href="/web/slide-assets/">
 <link rel="stylesheet" href="batches.css">
 <link rel="stylesheet" href="flows.css">
-<link rel="stylesheet" href="/video/video.css">
+<link rel="stylesheet" href="/web/video.css">
 </head>
 <body>
 <div id="screen">
@@ -28,15 +28,15 @@
 <script src="batches.js"></script>
 <script src="flows.data.js"></script>
 <script src="flows.js"></script>
-<script src="/video/lib.js"></script>
-<script src="/video/timeline.js"></script>
-<script src="/video/timings.js"></script>
-<script src="/video/data.js"></script>
-<script src="/video/scenes/intro.js"></script>
-<script src="/video/scenes/method.js"></script>
-<script src="/video/scenes/experiments.js"></script>
-<script src="/video/scenes/results.js"></script>
-<script src="/video/scenes/demo.js"></script>
+<script src="/web/lib.js"></script>
+<script src="/web/timeline.js"></script>
+<script src="/web/timings.js"></script>
+<script src="/web/data.js"></script>
+<script src="/web/scenes/intro.js"></script>
+<script src="/web/scenes/method.js"></script>
+<script src="/web/scenes/experiments.js"></script>
+<script src="/web/scenes/results.js"></script>
+<script src="/web/scenes/demo.js"></script>
 <script>
 (() => {
 const params = new URLSearchParams(location.search);
@@ -154,7 +154,7 @@ function narrate(t) {
   if (key !== voice.key) {
     if (voice.audio) voice.audio.pause();
     voice.key = key; voice.audio = null;
-    if (key && params.has('audio')) { const a = new Audio(`./audio/lines/${key}.wav`); a.currentTime = lt - nt.lines[ln].start; a.play().catch(() => 0); voice.audio = a; }
+    if (key) { const a = new Audio(`/audio/lines/${key}.wav`); a.currentTime = lt - nt.lines[ln].start; a.play().catch(() => 0); voice.audio = a; }
   } else if (voice.audio && Math.abs(voice.audio.currentTime - (lt - nt.lines[ln].start)) > 0.35) voice.audio.currentTime = lt - nt.lines[ln].start;
 }
 

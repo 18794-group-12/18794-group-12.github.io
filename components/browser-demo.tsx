@@ -442,7 +442,7 @@ function Panel({ r, item, running }: { r: Result | null; item: Item | null; runn
             <img className="lab-photo" src={item.thumb} alt="" />
             <div>
               <em>final answer (ResNet-18, α = 0)</em>
-              <strong>{NAMES[final]}</strong>
+              <strong className={tone(final, truth, final)}>{NAMES[final]}</strong>
               <div className="lab-meta">
                 <span>{pct(Math.max(...r.resnet!.guess.prob!))} confident</span>
                 <span>

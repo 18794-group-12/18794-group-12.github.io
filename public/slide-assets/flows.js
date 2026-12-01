@@ -7,7 +7,7 @@ const seg = (t, from, dur) => clamp((t - from) / dur);                       // 
 const inOut = x => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
 const outExpo = x => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
 const lerp = (a, b, p) => a + (b - a) * p;
-const C = { ink: '#1f2430', sub: '#6b7280', line: '#d9dde4', blue: '#3b82f6', violet: '#8b5cf6', green: '#16a34a', red: '#dc2626', orange: '#d9822b' };
+const C = { ...window.PAL, sub: window.PAL.muted };   // the project palette (stage.js)
 
 /* small ✓ / ✗ badge for "what the model said about this one image" */
 const mark = (S, x, y, size = 22) => {
@@ -15,7 +15,7 @@ const mark = (S, x, y, size = 22) => {
   Object.assign(n.style, { display: 'none', borderRadius: '50%', border: '2px solid #fff', color: '#fff', placeItems: 'center', boxShadow: '0 1px 4px rgba(0,0,0,.2)' });
   n.set = (show, ok) => {
     n.style.display = show ? 'grid' : 'none';
-    n.style.background = ok ? '#16a34a' : '#dc2626';
+    n.style.background = ok ? C.blue : C.warm;
     n.innerHTML = `<svg width="${size * 0.55}" height="${size * 0.55}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ok ? 'M20 6 9 17l-5-5' : 'M18 6 6 18M6 6l12 12'}"/></svg>`;
   };
   return n;
@@ -27,7 +27,6 @@ function liveStage(host, view, total, build) {
   stage.className = 'flow';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'layer'); svg.setAttribute('width', 1280); svg.setAttribute('height', 720);
-  svg.innerHTML = '<defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>';
   stage.append(svg);
   const S = {
     el(cls, x, y, w, h, text) {
@@ -52,10 +51,10 @@ function liveStage(host, view, total, build) {
       parent.append(n); return n;
     },
     /* a connector with light dots running along it while it is active */
-    wire(d, { dots = 3, color = 'url(#fg)' } = {}) {
+    wire(d, { dots = 3, color = C.blue } = {}) {
       const base = S.shape('path', { d, fill: 'none', stroke: C.line, 'stroke-width': 3, 'stroke-linecap': 'round' });
       const lit = S.shape('path', { d, fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round' });
-      const beads = [...Array(dots)].map(() => S.shape('circle', { r: 4.5, fill: color === 'url(#fg)' ? C.violet : color }));
+      const beads = [...Array(dots)].map(() => S.shape('circle', { r: 4.5, fill: color }));
       const len = base.getTotalLength();
       lit.setAttribute('stroke-dasharray', `${len} ${len}`);
       return {
@@ -126,11 +125,11 @@ window.mountResnet = (host, item) => {
 
     /* the three test sets the same model is scored on */
     const down = S.wire(`M 1105 492 C 1105 530 640 505 640 536`, { dots: 4 });
-    const tests = [['Confounded-seen', '160 images', C.blue], ['Balanced-seen', '1,600 images', C.green], ['Novel-prompt', '3,000 images', '#6b7280']]
-      .map(([name, n, col], i) => {
+    const tests = [['Confounded-seen', '160 images'], ['Balanced-seen', '1,600 images'], ['Novel-prompt', '3,000 images']]
+      .map(([name, n], i) => {                                            // names in ink; the active card is outlined in blue
         const card = S.el('testcard', 140 + i * 345, 548, 310, 62);
-        card.innerHTML = `<b style="color:${col}">${name}</b><em>${n}</em>`;
-        return { card, col };
+        card.innerHTML = `<b>${name}</b><em>${n}</em>`;
+        return { card, col: C.blue };
       });
 
     let shown = -1;
@@ -152,20 +151,20 @@ window.mountResnet = (host, item) => {
 
       blocks.forEach((b, i) => {
         const at = 1.45 + i * 0.4, on = seg(u, at, 0.4), hot = u >= at && u < at + 0.4, done = u >= at + 0.4;
-        const [face, top, side, edge] = hot ? ['#8b8cf8', '#b9b9fb', '#6d6ee8', '#4f46e5'] : done ? ['#c7d2fe', '#e0e7ff', '#a5b4fc', '#6366f1'] : ['#eef0f4', '#f7f8fa', '#e2e5eb', '#b6bcc8'];
+        const [face, top, side, edge] = hot ? [C.blue2, C.blueMid, C.blue, C.blueDeep] : done ? [C.tintFace, C.tint, C.tintLine, C.blueMid] : [C.surface, '#fbfbfc', C.gray3, C.border];
         b.front.setAttribute('fill', face); b.top.setAttribute('fill', top); b.side.setAttribute('fill', side);
         for (const p of [b.top, b.side, b.front]) p.setAttribute('stroke', edge);
         b.sweep.style.display = hot ? '' : 'none';
         b.sweep.setAttribute('y', b.y + on * (b.h - 5)); b.sweep.setAttribute('opacity', 0.75);
-        b.g.style.filter = hot ? 'drop-shadow(0 0 12px rgba(99,102,241,.65))' : 'none';
+        b.g.style.filter = hot ? 'drop-shadow(0 6px 10px rgba(52,81,178,.22))' : 'none';
         b.g.setAttribute('transform', hot ? `translate(0 ${-Math.sin(Math.PI * on) * 7})` : '');
-        b.label.style.color = hot ? '#4f46e5' : C.ink;
+        b.label.style.color = hot ? C.blue : C.ink;
       });
       links.forEach((l, i) => l.set(seg(u, 1.72 + i * 0.4, 0.14), u > 1.72 + i * 0.4 && u < 2.25 + i * 0.4, t * 2));
       w3.set(seg(u, 3.05, 0.14), u > 3.05 && u < 3.55, t * 2);
       gap.forEach((c, i) => {
         const on = u > 3.15 + i * 0.03;
-        c.setAttribute('fill', on ? '#818cf8' : '#eef0f4'); c.setAttribute('stroke', on ? '#4f46e5' : '#b6bcc8');
+        c.setAttribute('fill', on ? C.blueMid : C.surface); c.setAttribute('stroke', on ? C.blue : C.border);
       });
       w4.set(seg(u, 3.4, 0.14), u > 3.4 && u < 3.9, t * 2);
 
@@ -173,7 +172,7 @@ window.mountResnet = (host, item) => {
       rows.forEach((r, i) => {
         const v = it.prob[i] * grow, win = u > 3.95 && i === it.pred;
         r.fill.style.width = `${v * 100}%`;
-        r.fill.style.background = win ? (ok ? C.green : C.red) : '#a8b0bd';
+        r.fill.style.background = win ? (ok ? C.blue : C.warm) : C.border;
         r.num.textContent = u > 3.5 && it.prob[i] >= 0.01 ? `${Math.round(it.prob[i] * 100)}%` : '';
         r.num.style.opacity = grow;
         r.num.style.fontWeight = win ? 700 : 400;
@@ -218,7 +217,7 @@ window.mountFilters = (host, item) => {
       const w3 = S.wire(`M 732 ${cy} L 832 ${cy}`, { dots: 2 });
       const track = S.el('htrack', 840, cy - 13, 270, 26), fill = document.createElement('div');
       fill.className = 'hfill'; track.append(fill);
-      S.shape('line', { x1: 867, y1: cy - 18, x2: 867, y2: cy + 18, stroke: C.ink, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
+      S.shape('line', { x1: 867, y1: cy - 18, x2: 867, y2: cy + 18, stroke: C.sub, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
       const num = S.el('t', 1116, cy - 13, 62, 0, '');
       Object.assign(num.style, { fontSize: '21px', fontWeight: 700, textAlign: 'left' });
       return { f, inWire, holder, pic, edge, name, w2, bars, w3, fill, num, ok };
@@ -236,15 +235,15 @@ window.mountFilters = (host, item) => {
         r.w2.set(seg(u, 0.7, 0.12), active && u > 0.7, t * 2);
         r.bars.forEach((b, j) => {
           const on = u > 0.8 + j * 0.08;
-          b.setAttribute('fill', on ? (active && u < 1.2 + j * 0.08 ? '#6366f1' : '#c7d2fe') : '#e8eaef');
+          b.setAttribute('fill', on ? (active && u < 1.2 + j * 0.08 ? C.blue : C.tintLine) : C.gray3);
         });
         r.w3.set(inOut(seg(u, 1.05, 0.22)), active && u > 1.05, t * 2);
-        const g = outExpo(seg(u, 1.2, 0.35)), low = r.f.acc < 50;
+        const g = outExpo(seg(u, 1.2, 0.35));
         r.fill.style.width = `${(r.f.acc / 90) * 100 * g}%`;
-        r.fill.style.background = i === 0 ? '#9aa4b2' : low ? C.red : C.blue;
+        r.fill.style.background = i === 0 ? C.faint : C.blue;   // Original = grey reference
         r.num.textContent = u > 1.2 ? r.f.acc.toFixed(1) : '';
         r.num.style.opacity = g;
-        r.num.style.color = i === 0 ? C.sub : low ? C.red : C.blue;
+        r.num.style.color = i === 0 ? C.sub : C.ink;
         if (r.ok) r.ok.set(u > 1.2, r.f.pred === r.f.true);
       });
     };
@@ -294,19 +293,19 @@ window.mountProbes = (host, item) => {
         feed.set(inOut(seg(t, t0 - 0.55, 0.55)), t > t0 - 0.55 && u < 12.6 * SPEED, t);
         blocks.forEach((b, i) => {
           const n = i + 1, done = pos >= n, hot = pos >= n - 1 && pos < n, tapped = n === 3 || n === 6 || n === 9;
-          b.setAttribute('fill', hot ? col : done ? light : '#f4f5f8');
-          b.setAttribute('stroke', done || hot ? col : '#c9ced8');
+          b.setAttribute('fill', hot ? col : done ? light : C.surface);
+          b.setAttribute('stroke', done || hot ? col : C.border);
           b.setAttribute('stroke-width', tapped ? 3 : 1.5);
           texts[i].style.color = hot ? '#fff' : tapped ? col : C.sub;
           texts[i].style.fontWeight = tapped ? 700 : 400;
-          if (i < 11) links[i].setAttribute('stroke', pos >= n ? col : '#dde1e8');
+          if (i < 11) links[i].setAttribute('stroke', pos >= n ? col : C.line);
         });
         head.style.display = u > 0 && pos < 12 ? '' : 'none';
         head.setAttribute('cx', bx(1) + BW / 2 + Math.max(0, pos - 0.5) * STEP);
         tail.set(seg(pos, 12, 0.6), pos > 12 && pos < 13.6, t * 2);
         final.style.background = pos >= 12.6 ? col : '#fff';
         final.style.color = pos >= 12.6 ? '#fff' : C.sub;
-        final.style.borderColor = pos >= 12.6 ? col : '#c9ced8';
+        final.style.borderColor = pos >= 12.6 ? col : C.border;
         return taps.map((tp, j) => {
           const since = (pos - tp.when) * SPEED;                             // seconds after this tap fired
           tp.drop.set(seg(since, 0, 0.2), since > 0 && since < 0.55, t * 2);
@@ -324,8 +323,8 @@ window.mountProbes = (host, item) => {
       };
     }
 
-    const clip = lane(150, 'CLIP ViT-B/32', '#2563eb', '#dbe7fd', P.clip, 'M 191 280 C 215 280 200 176 228 176', 0.7, 0);
-    const dino = lane(390, 'DINOv2 ViT-S/14', '#7c3aed', '#ebe2fd', P.dino, 'M 191 320 C 220 320 200 416 228 416', 5.0, 4);
+    const clip = lane(150, 'CLIP ViT-B/32', C.blue, C.tint, P.clip, 'M 191 280 C 215 280 200 176 228 176', 0.7, 0);
+    const dino = lane(390, 'DINOv2 ViT-S/14', C.blue, C.tint, P.dino, 'M 191 320 C 220 320 200 416 228 416', 5.0, 4);
     ['block 3', 'block 6', 'block 9', 'final'].forEach((s, j) => { S.text(xs[j], 346, 90, s, 14, C.sub); S.text(xs[j], 586, 90, s, 14, C.sub); });
     S.el('probetag', 300, 258, 150, 56).innerHTML = 'probe<br>accuracy &#8594;';
     S.el('probetag', 300, 498, 150, 56).innerHTML = 'probe<br>accuracy &#8594;';
@@ -335,9 +334,9 @@ window.mountProbes = (host, item) => {
       const lab = S.el('t', x - 210, 622, 190, 0, name);
       Object.assign(lab.style, { fontSize: '14px', textAlign: 'right' });
       const track = S.el('htrack', x - 10, 622, 190, 18), fill = document.createElement('div');
-      fill.className = 'hfill'; fill.style.background = C.orange; track.append(fill);
+      fill.className = 'hfill'; fill.style.background = C.faint; track.append(fill);   // baselines are grey
       const num = S.el('t', x + 188, 621, 52, 0, '');
-      Object.assign(num.style, { fontSize: '17px', fontWeight: 700, color: C.orange, textAlign: 'left' });
+      Object.assign(num.style, { fontSize: '17px', fontWeight: 700, color: C.ink, textAlign: 'left' });
       const ok = item ? mark(S, x + 236, 620, 20) : null;
       return { fill, num, v, ok };
     });
@@ -354,10 +353,9 @@ window.mountProbes = (host, item) => {
         if (b.ok) b.ok.set(t > 9.4 + i * 0.35, hit(8 + i));
       });
       rows.forEach(list => list.forEach(({ tp, j }) => {
-        const best = j === 1 && t > 10.5;
-        tp.bar.style.background = best ? 'linear-gradient(180deg,#f59e0b,#d97706)' : '';
-        tp.bar.style.boxShadow = best ? `0 0 ${10 + 6 * Math.sin(t * 5)}px rgba(217,119,6,.7)` : 'none';
-        tp.num.style.color = best ? '#b45309' : C.ink;
+        const judged = t > 10.5, best = j === 1;                           // block 6 is best in both lanes
+        tp.bar.style.background = judged ? (best ? C.blue : C.tintLine) : '';
+        tp.num.style.color = judged && !best ? C.sub : C.ink;
       }));
     };
   });
