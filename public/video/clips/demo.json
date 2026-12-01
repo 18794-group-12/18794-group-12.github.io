@@ -1,0 +1,50 @@
+[
+ {
+  "t": 0,
+  "text": "The Gradio app on this laptop: all the models behind the results are loaded"
+ },
+ {
+  "t": 3.83,
+  "text": "Upload 10 DRAGON test images; the file names tell us the true generator"
+ },
+ {
+  "t": 8.91,
+  "text": "Pick a schnauzer made by PixArt-α, then run: each stage fills in as its models finish"
+ },
+ {
+  "t": 11.33,
+  "text": "ResNet, then the same image through the filter and crop models"
+ },
+ {
+  "t": 16.55,
+  "text": "Probes: frozen CLIP / DINOv2 layers, a high-pass residual and DCT statistics"
+ },
+ {
+  "t": 18.75,
+  "text": "Shortcut: as α grows, the vote moves to SD 3, the generator that owns “schnauzer” in training"
+ },
+ {
+  "t": 25.56,
+  "text": "Verdict: the α = 0 ResNet’s answer, and how many of the models agree"
+ },
+ {
+  "t": 34.42,
+  "text": "A second image: a leopard made by Kolors"
+ },
+ {
+  "t": 36.83,
+  "text": "Filters and crops"
+ },
+ {
+  "t": 41.05,
+  "text": "Probes"
+ },
+ {
+  "t": 42.25,
+  "text": "Again the α = 1 model follows the prompt: Flux.1 owns “leopard”"
+ },
+ {
+  "t": 48.06,
+  "text": "Every number on the site comes from these same checkpoints"
+ }
+]

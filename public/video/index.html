@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>video</title>
+<!-- the slide-assets animations use paths relative to their own folder -->
+<base href="/slide-assets/">
+<link rel="stylesheet" href="batches.css">
+<link rel="stylesheet" href="flows.css">
+<link rel="stylesheet" href="/video/video.css">
+</head>
+<body>
+<div id="screen">
+  <div id="scene"></div>
+  <div id="veil"></div>
+  <div id="head"><span class="no"></span><span class="tt"></span></div>
+  <div id="chapters"></div>
+</div>
+<div id="ui">
+  <button id="play">Play</button>
+  <span id="clock">0:00 / 0:00</span>
+  <input id="bar" type="range" min="0" max="1000" value="0">
+  <select id="jump"></select>
+</div>
+
+<script src="stage.js"></script>
+<script src="batches.data.js"></script>
+<script src="batches.js"></script>
+<script src="flows.data.js"></script>
+<script src="flows.js"></script>
+<script src="/video/lib.js"></script>
+<script src="/video/timeline.js"></script>
+<script src="/video/timings.js"></script>
+<script src="/video/data.js"></script>
+<script src="/video/scenes/intro.js"></script>
+<script src="/video/scenes/method.js"></script>
+<script src="/video/scenes/experiments.js"></script>
+<script src="/video/scenes/results.js"></script>
+<script src="/video/scenes/demo.js"></script>
+<script>
+(() => {
+const params = new URLSearchParams(location.search);
+const RENDER = params.has('render');
+if (RENDER) document.body.classList.add('render');
+const $ = id => document.getElementById(id);
+const screen = $('screen'), sceneEl = $('scene'), veil = $('veil');
+const FADE = 0.35;
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const abs = src => new URL(src, location.href).href;
+
+/* ---------- timeline ---------- */
+const clipLength = src => new Promise((ok, bad) => {
+  const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+  v.onloadedmetadata = () => ok(v.duration); v.onerror = () => ok(null); v.src = abs(src);
+});
+let total = 0;
+async function layout() {
+  for (const s of TIMELINE) {
+    if (s.kind === 'clip' && !s.dur) s.dur = (await clipLength(s.src)) || 20, s.missing = !s.dur;
+    const nt = (window.TIMINGS || {})[s.id];
+    if (s.kind === 'html' && nt) s.dur = Math.max(s.dur, nt.end + (s.pad ?? 1.2));
+  }
+  let t0 = 0;
+  for (const s of TIMELINE) { s.t0 = t0; t0 += s.dur; }
+  total = t0;
+  // chapter bar, segment widths by time
+  const ch = $('chapters');
+  CHAPTERS.forEach((name, k) => {
+    const ss = TIMELINE.filter(s => s.ch === k);
+    const from = ss[0].t0, to = ss[ss.length - 1].t0 + ss[ss.length - 1].dur;
+    const c = document.createElement('div'); c.className = 'c';
+    c.style.width = `calc(${(to - from) / total * 100}% - 6px)`;
+    c.innerHTML = `<b><i></i></b><span>${name}</span>`;
+    c.dataset.from = from; c.dataset.to = to;
+    ch.append(c);
+  });
+  $('jump').innerHTML = TIMELINE.map((s, i) => `<option value="${s.t0}">${fmt(s.t0)}  ${i + 1}. ${s.title || s.id}</option>`).join('');
+}
+const find = t => TIMELINE.find(s => t < s.t0 + s.dur) || TIMELINE[TIMELINE.length - 1];
+
+/* ---------- mounting ---------- */
+let cur = null;
+function mount(s) {
+  if (cur) { cur.inst && cur.inst.destroy && cur.inst.destroy(); }
+  sceneEl.innerHTML = '';
+  cur = { s };
+  if (s.kind === 'clip') {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = abs(s.src);
+    sceneEl.append(v); cur.video = v;
+  } else {
+    const host = document.createElement('div'); host.style.cssText = 'position:absolute;inset:0';
+    sceneEl.append(host);
+    cur.inst = SCENES[s.id] ? SCENES[s.id](host, s) : { render() {} };
+  }
+  const head = $('head');
+  head.querySelector('.no').textContent = s.title ? `0${s.ch + 1} · ${CHAPTERS[s.ch].toUpperCase()}` : '';
+  head.querySelector('.tt').textContent = s.title;
+}
+
+const seeked = v => new Promise(ok => {
+  let done = false; const fin = () => { if (!done) { done = true; ok(); } };
+  v.addEventListener('seeked', () => {
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(fin);
+    setTimeout(fin, 250);
+  }, { once: true });
+  setTimeout(fin, 4000);
+});
+async function settle() {
+  const imgs = [...sceneEl.querySelectorAll('img')].filter(i => !i.complete || !i.naturalWidth);
+  await Promise.all(imgs.map(i => i.decode().catch(() => 0)));
+}
+
+/* draw time t; in render mode wait until the frame is complete */
+async function draw(t, exact) {
+  const s = find(t), lt = Math.max(0, t - s.t0);
+  if (!cur || cur.s !== s) { mount(s); if (exact) await settle(); }
+  if (s.kind === 'clip') {
+    const v = cur.video, target = Math.min(lt, (v.duration || s.dur) - 0.02);
+    if (exact) {
+      if (v.readyState < 1) await new Promise(ok => v.addEventListener('loadedmetadata', ok, { once: true }));
+      if (Math.abs(v.currentTime - target) > 1e-3 || v.readyState < 2) { const p = seeked(v); v.currentTime = target; await p; }
+    } else if (playing && lt < v.duration - 0.05) {
+      if (v.paused) { v.currentTime = target; v.play().catch(() => 0); }
+      else if (Math.abs(v.currentTime - target) > 0.3) v.currentTime = target;
+    } else { v.pause(); if (Math.abs(v.currentTime - target) > 0.04) v.currentTime = target; }
+  } else {
+    const r = cur.inst.render(lt, exact);
+    if (r && r.then) await r;
+    if (exact) await settle();
+  }
+  // fade through white between scenes; the head fades with its scene
+  const f = Math.max(0, Math.min(1, lt / FADE, (s.dur - lt) / FADE));
+  veil.style.opacity = s === TIMELINE[0] && lt < FADE ? 0 : 1 - f;
+  $('head').style.opacity = Math.min(1, Math.max(0, (lt - 0.3) / 0.5)) * f;
+  for (const c of $('chapters').children) {
+    const from = +c.dataset.from, to = +c.dataset.to;
+    c.querySelector('i').style.width = `${Math.max(0, Math.min(1, (t - from) / (to - from))) * 100}%`;
+    c.classList.toggle('on', t >= from && t < to);
+  }
+  if (!RENDER) {
+    $('clock').textContent = `${fmt(t)} / ${fmt(total)}`;
+    $('bar').value = Math.round(t / total * 1000);
+    $('jump').value = String(s.t0);
+  }
+}
+
+/* ---------- narration in preview (render mode mixes it with tools/mix.py instead) ---------- */
+const voice = { key: null, audio: null };
+function narrate(t) {
+  const s = find(t), lt = t - s.t0, nt = (window.TIMINGS || {})[s.id];
+  const ln = nt && playing ? nt.lines.findIndex(l => lt >= l.start && lt < l.start + l.dur) : -1;
+  const key = ln >= 0 ? `${s.id}_${ln}` : null;
+  if (key !== voice.key) {
+    if (voice.audio) voice.audio.pause();
+    voice.key = key; voice.audio = null;
+    if (key && params.has('audio')) { const a = new Audio(`./audio/lines/${key}.wav`); a.currentTime = lt - nt.lines[ln].start; a.play().catch(() => 0); voice.audio = a; }
+  } else if (voice.audio && Math.abs(voice.audio.currentTime - (lt - nt.lines[ln].start)) > 0.35) voice.audio.currentTime = lt - nt.lines[ln].start;
+}
+
+/* ---------- preview playback ---------- */
+let clock = 0, playing = false, last = null;
+function fit() {
+  const k = Math.min(innerWidth / 1280, (innerHeight - 64) / 720);
+  screen.style.transform = `translate(${(innerWidth - 1280 * k) / 2}px, ${(innerHeight - 64 - 720 * k) / 2}px) scale(${k})`;
+}
+function loop(now) {
+  if (playing && last !== null) {
+    clock += Math.min(now - last, 100) / 1000;
+    if (cur && cur.video && !cur.video.paused && cur.s === find(clock)) clock = cur.s.t0 + cur.video.currentTime;
+    if (clock >= total) { clock = total - 0.01; setPlaying(false); }
+  }
+  last = now;
+  draw(clock, false);
+  narrate(clock);
+  requestAnimationFrame(loop);
+}
+function setPlaying(p) { playing = p; $('play').textContent = p ? 'Pause' : 'Play'; if (!p && cur && cur.video) cur.video.pause(); }
+
+window.VIDEO = {
+  ready: (async () => {
+    await layout();
+    await document.fonts.load('700 20px "Google Sans Local"');
+    await document.fonts.load('400 20px "Google Sans Local"');
+    return { total, fps: 30, scenes: TIMELINE.map(s => ({ id: s.id, t0: s.t0, dur: s.dur, missing: !!s.missing })) };
+  })(),
+  seek: t => draw(t, true),
+};
+
+VIDEO.ready.then(() => {
+  if (RENDER) return;
+  fit(); addEventListener('resize', fit);
+  clock = params.has('t') ? +params.get('t') : 0;
+  if (params.has('scene')) { const s = TIMELINE.find(x => x.id === params.get('scene')); if (s) clock = s.t0; }
+  $('play').onclick = () => setPlaying(!playing);
+  $('bar').oninput = e => { clock = e.target.value / 1000 * total; };
+  $('jump').onchange = e => { clock = +e.target.value + 0.001; };
+  addEventListener('keydown', e => {
+    if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    if (e.key === 'ArrowRight') clock = Math.min(total - 0.01, clock + 5);
+    if (e.key === 'ArrowLeft') clock = Math.max(0, clock - 5);
+  });
+  window.player = { seek: t => { clock = t; }, get t() { return clock; }, play: () => setPlaying(true), pause: () => setPlaying(false) };
+  requestAnimationFrame(loop);
+});
+})();
+</script>
+</body>
+</html>
