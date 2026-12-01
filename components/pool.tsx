@@ -64,8 +64,8 @@ export function shuffled<T>(list: T[]): T[] {
 
 type Base = { id: string; cls: string; true: number };
 
-/* three random classes, five images each (different generators); `prefer` items come first */
-function draw<T extends Base>(items: T[], prefer?: (it: T) => boolean) {
+/* all classes in shuffled order, each with its images; `prefer` items come first */
+function drawAll<T extends Base>(items: T[], prefer?: (it: T) => boolean) {
   const byCls = new Map<string, T[]>();
   for (const it of items) byCls.set(it.cls, [...(byCls.get(it.cls) ?? []), it]);
   let names = shuffled([...byCls.keys()]);
@@ -73,13 +73,16 @@ function draw<T extends Base>(items: T[], prefer?: (it: T) => boolean) {
     const score = (c: string) => byCls.get(c)!.filter(prefer).length;
     names = names.filter((c) => score(c) > 0).concat(names.filter((c) => score(c) === 0));
   }
-  return names.slice(0, 3).map((cls) => {
+  return names.map((cls) => {
     const all = shuffled(byCls.get(cls)!);
     const first = prefer ? all.filter(prefer) : [];
     const rest = all.filter((it) => !first.includes(it));
-    return { cls, items: shuffled([...first, ...rest].slice(0, 5)) };
+    return { cls, items: [...first, ...rest] };
   });
 }
+
+const INITIAL_GROUPS = 4;
+const LOAD_MORE_GROUPS = 4;
 
 export function Picker<T extends Base>({
   items,
@@ -97,28 +100,48 @@ export function Picker<T extends Base>({
   prefer?: (it: T) => boolean;
 }) {
   const strip = useRef<HTMLDivElement>(null);
-  const [groups, setGroups] = useState<{ cls: string; items: T[] }[]>([]);
+  const [allGroups, setAllGroups] = useState<{ cls: string; items: T[] }[]>([]);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_GROUPS);
 
   const reshuffle = () => {
-    const g = draw(items, prefer);
-    setGroups(g);
-    onPick(g[0].items[0]);
+    const g = drawAll(items, prefer);
+    setAllGroups(g);
+    setVisibleCount(INITIAL_GROUPS);
+    if (g[0]?.items[0]) onPick(g[0].items[0]);
     strip.current?.scrollTo({ left: 0, behavior: 'smooth' });
   };
 
   // first draw happens on the client, so the server render and the first client render agree
   useEffect(reshuffle, [items]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const scroll = (dx: number) => strip.current?.scrollBy({ left: dx, behavior: 'smooth' });
+  const maybeLoadMore = () => {
+    const el = strip.current;
+    if (!el || !allGroups.length) return;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 800) {
+      setVisibleCount((c) => c + LOAD_MORE_GROUPS);
+    }
+  };
+
+  const scroll = (dx: number) => {
+    if (dx > 0) maybeLoadMore();
+    strip.current?.scrollBy({ left: dx, behavior: 'smooth' });
+  };
+
+  const rendered = allGroups.length
+    ? Array.from({ length: visibleCount }, (_, idx) => ({
+        key: `${Math.floor(idx / allGroups.length)}-${allGroups[idx % allGroups.length].cls}`,
+        group: allGroups[idx % allGroups.length],
+      }))
+    : [];
 
   return (
     <div className="pick not-prose">
       <button type="button" className="pick-btn" onClick={() => scroll(-420)} aria-label="Scroll left">
         <ChevronLeft size={16} />
       </button>
-      <div ref={strip} className="pick-strip">
-        {groups.map((g) => (
-          <div key={g.cls} className="pick-group">
+      <div ref={strip} className="pick-strip" onScroll={maybeLoadMore}>
+        {rendered.map(({ key, group: g }) => (
+          <div key={key} className="pick-group">
             <span className="pick-cls">{g.cls}</span>
             <div className="pick-row">
               {g.items.map((it) => (
@@ -130,7 +153,7 @@ export function Picker<T extends Base>({
                   title={`${g.cls} · ${names[it.true]}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src(dir, it.id, '_t')} alt={`${g.cls} by ${names[it.true]}`} />
+                  <img src={src(dir, it.id, '_t')} alt={`${g.cls} by ${names[it.true]}`} loading="lazy" decoding="async" />
                   <em>{names[it.true]}</em>
                 </button>
               ))}
@@ -141,7 +164,7 @@ export function Picker<T extends Base>({
       <button type="button" className="pick-btn" onClick={() => scroll(420)} aria-label="Scroll right">
         <ChevronRight size={16} />
       </button>
-      <button type="button" className="pick-btn" onClick={reshuffle} aria-label="New classes" title="New classes">
+      <button type="button" className="pick-btn" onClick={reshuffle} aria-label="Shuffle classes" title="Shuffle classes">
         <Shuffle size={15} />
       </button>
     </div>
