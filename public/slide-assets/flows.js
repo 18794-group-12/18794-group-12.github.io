@@ -78,7 +78,7 @@ function liveStage(host, view, total, build) {
 /* ───────────────────────── 1 · the ResNet-18 flow ───────────────────────── */
 window.mountResnet = (host, item) => {
   const D = window.FLOWS, M = item ? [item] : D.method, ONE = 5.6, TOTAL = ONE * M.length;
-  return liveStage(host, { x: 16, y: 120, w: 1264, h: 505 }, TOTAL, S => {
+  return liveStage(host, { x: 16, y: 120, w: 1264, h: 390 }, TOTAL, S => {
     const CY = 300;
     S.text(130, 140, 200, 'Image', 20, C.ink, 700);
     S.text(370, 140, 200, '224 px crop', 20, C.ink, 700);
@@ -122,15 +122,6 @@ window.mountResnet = (host, item) => {
       return { fill, num };
     });
     const verdict = S.el('verdict2', 990, 446, 230, 0);
-
-    /* the three test sets the same model is scored on */
-    const down = S.wire(`M 1105 492 C 1105 530 640 505 640 536`, { dots: 4 });
-    const tests = [['Confounded-seen', '160 images'], ['Balanced-seen', '1,600 images'], ['Novel-prompt', '3,000 images']]
-      .map(([name, n], i) => {                                            // names in ink; the active card is outlined in blue
-        const card = S.el('testcard', 140 + i * 345, 548, 310, 62);
-        card.innerHTML = `<b>${name}</b><em>${n}</em>`;
-        return { card, col: C.blue };
-      });
 
     let shown = -1;
     return t => {
@@ -180,14 +171,6 @@ window.mountResnet = (host, item) => {
       verdict.style.opacity = u > 4.0 ? 1 : 0;
       verdict.className = `verdict2 ${ok ? 'ok' : 'no'}`;
       verdict.textContent = `${D.names[it.pred]}  ${ok ? '✓' : '✗'}`;
-
-      down.set(inOut(seg(u, 4.25, 0.45)), u > 4.25, t);
-      tests.forEach((c, i) => {
-        const on = u > 4.55 + i * 0.18;
-        c.card.style.borderColor = on ? c.col : C.line;
-        c.card.style.transform = `translateY(${on ? 0 : 8}px)`;
-        c.card.style.opacity = on ? 1 : 0.45;
-      });
     };
   });
 };

@@ -11,7 +11,7 @@ import { argmax, Picker, src, usePool, type NovelItem, type Pool, type SeenItem 
 
 const VIEWS = {
   batches: '1220 / 556',
-  resnet: '1264 / 505',
+  resnet: '1264 / 390',
   filters: '1180 / 560',
   probes: '1100 / 520',
 } as const;
