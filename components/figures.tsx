@@ -364,27 +364,26 @@ function SplitCard({ x, y, w, h, tone, title, count, note, d }: { x: number; y: 
 }
 
 export function SplitTree({ caption }: { caption?: string }) {
-  const o = 20; // shift so the tree sits in the middle
   return (
-    <Stage w={1200} h={540} caption={caption}>
-      <Svg w={1200} h={540}>
-        <Wire d={`M${600} 84 V112 H${310 + o} V146`} delay={300} />
-        <Wire d={`M${600} 112 H${780 + o} V146`} delay={300} />
-        <Wire d={`M${780 + o} 206 V232 H${670 + o} V262`} delay={950} />
-        <Wire d={`M${780 + o} 232 H${890 + o} V262`} delay={950} />
-        <Wire d={`M${890 + o} 382 V412`} delay={1550} />
+    <Stage w={1200} h={404} caption={caption}>
+      <Svg w={1200} h={404}>
+        <Wire d="M600 78 V105 H205 V132" delay={300} />
+        <Wire d="M600 105 H700 V132" delay={300} />
+        <Wire d="M700 188 V216 H520 V244" delay={950} />
+        <Wire d="M700 216 H770 V244" delay={950} />
+        <Wire d="M880 311 H924" delay={1550} />
       </Svg>
-      <El x={300} y={20} w={600} h={64} a="pop" className="fig-dark">
+      <El x={280} y={20} w={640} h={58} a="pop" className="fig-dark">
         100 prompts <i>×</i> 10 generators <i>×</i> 10 images
       </El>
-      <SplitCard x={160 + o} y={146} w={300} h={120} tone="grey" title="Validation" count={2000} note="20 prompts" d={650} />
-      <El x={560 + o} y={146} w={440} h={60} a="pop" d={650} className="fig-split plain">
+      <SplitCard x={60} y={132} w={290} h={114} tone="grey" title="Validation" count={2000} note="20 prompts" d={650} />
+      <SplitCard x={60} y={264} w={290} h={114} tone="dashed" title="Novel-prompt" count={3000} note="300 unseen prompts" d={900} />
+      <El x={500} y={132} w={400} h={56} a="pop" d={650} className="fig-split plain">
         other 80 prompts
       </El>
-      <SplitCard x={570 + o} y={262} w={200} h={120} tone="violet" title="Train" count={640} note="64 per generator" d={1250} />
-      <SplitCard x={790 + o} y={262} w={200} h={120} tone="green" title="Balanced-seen" count={1600} note="images 8–9" d={1350} />
-      <SplitCard x={790 + o} y={412} w={200} h={110} tone="blue" title="Confounded-seen" count={160} note="own-prompt subset" d={1800} />
-      <SplitCard x={160 + o} y={402} w={300} h={120} tone="dashed" title="Novel-prompt" count={3000} note="300 unseen prompts" d={2000} />
+      <SplitCard x={420} y={244} w={200} h={134} tone="violet" title="Train" count={640} note="64 per generator" d={1250} />
+      <SplitCard x={660} y={244} w={220} h={134} tone="green" title="Balanced-seen" count={1600} note="images 8–9" d={1350} />
+      <SplitCard x={924} y={244} w={216} h={134} tone="blue" title="Confounded-seen" count={160} note="own-prompt subset" d={1800} />
     </Stage>
   );
 }
