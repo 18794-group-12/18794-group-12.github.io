@@ -54,14 +54,15 @@ SCENES.sweep = host => {
 SCENES.takeaways = host => {
   const B = builder(host);
   const f = Object.fromEntries(D.filters.map(x => [x.name, x.acc]));
-  const cur = D.curve;
+  const R = window.RESULTS, cur = D.curve, P = R.coverage.path.a0, hb = R.filters.hbSweep[4], clean = R.sweep.novel[4];
   const cards = [
-    { n: `${f['High-pass']}%`, k: 'with a high-pass filter', m: 'The traces are real, and they live in high frequencies', d: `Blur drops accuracy to ${f['Blur σ=16']}%; a 32 px crop to 21.8%.`, c: C.blue },
-    { n: `${D.probes.clip[1]} → ${D.probes.clip[3]}`, k: 'CLIP block 6 → final layer', m: 'Frozen encoders keep them only in the middle layers', d: 'The final layer keeps the meaning and throws the traces away.', c: C.blue },
-    { n: `${cur.test_confounded[4].mean} vs ${cur.test_clean_seen[4].mean}`, k: 'confounded vs balanced, α = 1', m: 'Confounded data teaches the prompt, and hides it', d: 'A test set confounded the same way rewards the shortcut. Test on balanced and novel prompts.', c: C.red },
+    { n: `${f['High-pass']}%`, k: 'high-pass, α = 0', m: 'Traces live in the finest frequencies', c: C.blue },
+    { n: `${Math.round(cur.test_confounded[4].mean)} vs ${Math.round(cur.test_clean_seen[4].mean)}`, k: 'confounded vs balanced', m: 'Tangled data teaches the prompt', c: C.red },
+    { n: `−${(P[0] - P[1]).toFixed(0)} / −${(P[1] - P[2]).toFixed(0)}`, k: 'fewer prompts / association', m: 'Half the loss is fewer prompts', c: C.ink },
+    { n: `+${(hb - clean).toFixed(1)}`, k: 'high-band vs clean, α = 1', m: 'High-band blocks most of the shortcut', c: C.blue },
   ].map((x, k) => {
-    const el = B.el('take', 70 + k * 390, 200, 360, null,
-      `<div class="n" style="color:${x.c}">${x.n}</div><div class="k">${x.k}</div><div class="m">${x.m}</div><div class="d">${x.d}</div>`);
+    const el = B.el('take', 52 + k * 298, 200, 280, null,
+      `<div class="n" style="color:${x.c}">${x.n}</div><div class="k">${x.k}</div><div class="m">${x.m}</div>`);
     el.style.borderTop = `5px solid ${x.c}`;
     return el;
   });

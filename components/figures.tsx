@@ -524,7 +524,7 @@ export function MethodMap({ caption }: { caption?: string }) {
       </El>
 
       <El x={xs[1]} y={Y} w={W} h={H} a="pop" d={350} className="fig-panel">
-        <Chip href="/methods/filters" title="Filters" note="gray · high-pass · blur" />
+        <Chip href="/methods/filters" title="Filters" note="gray · high-pass · high-band · blur" />
         <Chip href="/methods/crops" title="Crops" note="224 · 64 · 32 px" />
       </El>
 
@@ -554,10 +554,10 @@ export function MethodMap({ caption }: { caption?: string }) {
 /* ───────── methods: shrinking the crop, on a picked image ───────── */
 
 const CROPS = [
-  { side: 224, label: '224 crop', acc: 77.7 },
-  { side: 64, label: '64 crop', acc: 37.0 },
-  { side: 32, label: '32 crop', acc: 21.8 },
-  { side: 1024, label: 'Resize to 224', acc: 69.0 },
+  { side: 224, label: '224 crop', acc: 78.1 },
+  { side: 64, label: '64 crop', acc: 36.8 },
+  { side: 32, label: '32 crop', acc: 21.5 },
+  { side: 1024, label: 'Resize to 224', acc: 55.2 },
 ];
 
 export function CropFlow({ caption }: { caption?: string }) {
@@ -657,7 +657,7 @@ function CropBody({ item }: { item: SeenItem }) {
     <>
       <T x={IX + L / 2} y={20} size={18} weight={700} a="fade">1024 px image</T>
       <T x={VX + L / 2} y={20} size={18} weight={700} a="fade" d={100}>Model input</T>
-      <T x={990} y={20} size={18} weight={700} a="fade" d={200}>Accuracy</T>
+      <T x={990} y={20} size={18} weight={700} a="fade" d={200}>Novel-prompt accuracy</T>
 
       <Photo url={src('seen', item.id)} x={IX} y={IY} s={L} />
       <El x={bx} y={by} w={box} h={box} className="fig-cropmark" style={{ opacity: step < 0 ? 0 : 1 }} />

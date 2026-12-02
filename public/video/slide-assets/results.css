@@ -1,0 +1,27 @@
+/* Pieces for the result animations (results.js); stage, photo and variables come from batches.css. */
+#bstage.res .t { text-align: center; white-space: nowrap; line-height: 1.3; }
+#bstage.res .t.l { text-align: left; } #bstage.res .t.r { text-align: right; }
+#bstage.res .pill { height: 34px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+  font-size: 16px; font-weight: 700; line-height: 31px; text-align: center; white-space: nowrap; width: auto !important; }
+#bstage.res .pill.no { color: var(--warm); border-color: var(--warm-line); background: var(--warm-tint); }
+#bstage.res .pill.ok { color: var(--blue); border-color: var(--tint-line); background: var(--tint); }
+#bstage.res .vtrack { border-radius: 10px; background: var(--track); }
+#bstage.res .vfill, #bstage.res .vbar { border-radius: 10px; background: var(--border); }
+#bstage.res .vbar { background: var(--blue2); border-radius: 10px 10px 4px 4px; }
+#bstage.res .wbar { border-radius: 8px; }
+#bstage.res .htrack2 { border-radius: 8px; background: var(--track); }
+#bstage.res .hfill2 { border-radius: 8px; background: var(--blue); }
+#bstage.res .pdot { border-radius: 50%; background: #fff; border: 2.5px solid var(--faint); }
+#bstage.res .slot9 { border-radius: 8px; border: 2px solid var(--line); background: var(--surface); }
+#bstage.res .slot9.hot { border-color: var(--faint); background: var(--gray3, #ebebef); }
+#bstage.res .slot9.own { border-color: var(--warm); background: var(--warm-tint); }
+#bstage.res .legend { font-size: 18px; color: var(--muted); white-space: nowrap; }
+#bstage.res .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--faint); vertical-align: -1px; margin-right: 6px; }
+#bstage.res .gdot { border-radius: 50%; color: #fff; font-size: 15px; font-weight: 700; line-height: 44px; text-align: center; box-shadow: 0 0 0 3px #fff; }
+#bstage.res .ldot { border-radius: 50%; background: #fff; border: 4px solid; }
+#bstage.res .chip { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 17px; }
+#bstage.res .chip img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; }
+#bstage.res .mview { border-radius: 14px; background-position: center; box-shadow: 0 0 0 1px var(--line); }
+#bstage.res .wdot { border-radius: 3px; background: var(--track); }
+#bstage.res .wdot.on { background: var(--blue); }
+#bstage.res .wdot.on.no { background: var(--warm); }

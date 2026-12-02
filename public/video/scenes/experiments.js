@@ -33,7 +33,7 @@ SCENES.crops = host => {
   const L = 360, IX = 60, IY = 150, VX = 470, VY = 150, T0 = beat('crops', 1, 1.6) - 0.4, STEP = Math.max(2.4, (beat('crops', 2, T0 + 7.8) - T0) / 3);
   B.text(IX + L / 2, 112, '1024 px image', 19, C.ink, 700);
   B.text(VX + L / 2, 112, 'Model input', 19, C.ink, 700);
-  B.text(1040, 112, 'Balanced-seen accuracy', 19, C.ink, 700);
+  B.text(1040, 112, 'Novel-prompt accuracy', 19, C.ink, 700);
   const photo = B.img(`${POOL}seen/${it.id}.jpg`, IX, IY, L, L, 14);
   const mark = B.el('cropmark', 0, 0, 0, 0);
   const sv = B.svg();

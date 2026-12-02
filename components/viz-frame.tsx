@@ -14,6 +14,12 @@ const VIEWS = {
   resnet: '1264 / 390',
   filters: '1180 / 560',
   probes: '1100 / 520',
+  errors: '1140 / 560',
+  coverage: '1240 / 600',
+  filteralpha: '1240 / 600',
+  memorize: '1220 / 560',
+  unseen: '1240 / 660',
+  holdout: '1240 / 580',
 } as const;
 
 type Viz = keyof typeof VIEWS;
@@ -48,6 +54,22 @@ export function VizFrame({ viz, title, caption, pick }: { viz: Viz; title?: stri
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
   }, []);
+
+  /* replay from the start the first time the card scrolls into view (the frame starts playing on load) */
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        send({ type: 'restart' });
+        io.disconnect();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* hand the picked image to the frame; resend until it confirms, since the frame may still be loading */
   useEffect(() => {

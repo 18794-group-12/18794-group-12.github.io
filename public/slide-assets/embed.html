@@ -24,6 +24,7 @@
 </style>
 <link rel="stylesheet" href="batches.css?v=6">
 <link rel="stylesheet" href="flows.css?v=6">
+<link rel="stylesheet" href="results.css?v=7">
 </head>
 <body>
 <div id="stage-host"></div>
@@ -32,10 +33,13 @@
 <script src="batches.js?v=6"></script>
 <script src="flows.data.js?v=6"></script>
 <script src="flows.js?v=6"></script>
+<script src="results.data.js?v=7"></script>
+<script src="results.js?v=7"></script>
 <script>
 /* Controls live outside the frame (components/viz-frame.tsx) and talk to it with postMessage:
    {type:'toggle'} / {type:'restart'} / {type:'item', item}. With ?wait=1 nothing is drawn until an item arrives. */
-const MOUNTS = { batches: mountBatches, resnet: mountResnet, filters: mountFilters, probes: mountProbes };
+const MOUNTS = { batches: mountBatches, resnet: mountResnet, filters: mountFilters, probes: mountProbes,
+  errors: mountErrors, coverage: mountCoverage, filteralpha: mountFilterAlpha, memorize: mountMemorize, unseen: mountUnseen, holdout: mountHoldout };
 const params = new URLSearchParams(location.search);
 const mountFn = MOUNTS[params.get('viz')] || MOUNTS.batches;
 const host = document.getElementById('stage-host');

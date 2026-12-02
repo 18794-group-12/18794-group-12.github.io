@@ -1,7 +1,7 @@
 /* The video, scene by scene (PLAN.md). kind: 'html' = SCENES[id] drawn from t, 'clip' = a video file.
    html scenes last max(dur, end of their narration + pad); clips last as long as the file
    (Manim scenes are built from the same narration timings, audio/timings.json). */
-window.CHAPTERS = ['Intro', 'Data', 'Method', 'Experiments', 'Results', 'Demo'];
+window.CHAPTERS = ['Intro', 'Data', 'Method', 'Experiments', 'Results', 'Unseen', 'Demo'];
 window.TIMELINE = [
   { id: 'title',       ch: 0, kind: 'html', dur: 15, title: '' },
   { id: 'pipeline',    ch: 0, kind: 'html', dur: 22.5, title: 'The task' },
@@ -15,10 +15,16 @@ window.TIMELINE = [
   { id: 'filter_walk', ch: 3, kind: 'clip', src: './clips/FilterWalk.mp4', title: 'Filters: blur and high-pass' },
   { id: 'filters',     ch: 3, kind: 'html', dur: 13, title: 'Filters: results' },
   { id: 'crops',       ch: 3, kind: 'html', dur: 14, title: 'Crops' },
+  { id: 'memorize',    ch: 3, kind: 'html', dur: 14, title: 'Resize memorizes layouts' },
   { id: 'layers',      ch: 3, kind: 'clip', src: './clips/ProbeLayers.mp4', title: 'Probe layers' },
   { id: 'sweep',       ch: 4, kind: 'html', dur: 20, title: 'One image, five models' },
   { id: 'curve',       ch: 4, kind: 'clip', src: './clips/AlphaCurve.mp4', title: 'Accuracy vs. α' },
-  { id: 'takeaways',   ch: 4, kind: 'html', dur: 15, title: 'Take-aways' },
-  { id: 'demo',        ch: 5, kind: 'html', dur: 52.5, title: 'Live demo', clip: './clips/demo.mp4' },
-  { id: 'end',         ch: 5, kind: 'html', dur: 6, title: '' },
+  { id: 'errors',      ch: 4, kind: 'html', dur: 14, title: 'Where the wrong answers go' },
+  { id: 'coverage',    ch: 4, kind: 'html', dur: 14, title: 'Fewer prompts or association?' },
+  { id: 'filter_alpha', ch: 4, kind: 'html', dur: 14, title: 'Filters vs. the shortcut' },
+  { id: 'unseen',      ch: 5, kind: 'html', dur: 14, title: 'Unseen derivatives' },
+  { id: 'holdout',     ch: 5, kind: 'html', dur: 14, title: 'A generator left out' },
+  { id: 'takeaways',   ch: 6, kind: 'html', dur: 15, title: 'Take-aways' },
+  { id: 'demo',        ch: 6, kind: 'html', dur: 52.5, title: 'Live demo', clip: './clips/demo.mp4' },
+  { id: 'end',         ch: 6, kind: 'html', dur: 6, title: '' },
 ];
