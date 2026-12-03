@@ -146,7 +146,7 @@ window.mountCoverage = host => {
     const BX = 700, BW = 92, BG = 40, BY0 = 520, BY1 = 150, LO = 40, HI = 82;
     const by = v => BY0 - ((v - LO) / (HI - LO)) * (BY0 - BY1);
     S.text(BX + 2 * (BW + BG) - BG / 2, 62, 'Novel-prompt accuracy', { size: 22, weight: 700 });
-    const tag = S.el('pill', BX + 2 * (BW + BG) - BG / 2 - 90, 100, 180, 0, '');
+    const tag = S.text(BX + 2 * (BW + BG) - BG / 2, 96, '', { size: 17, weight: 600, color: C.muted, w: 280 });
     S.shape('line', { x1: BX - 20, x2: BX + 4 * (BW + BG), y1: BY0 + 1, y2: BY0 + 1, stroke: C.line, 'stroke-width': 2 });
     const names = ['α = 0', 'fewer prompts', 'association', 'α = 1'];
     const bars = names.map((nm, i) => {

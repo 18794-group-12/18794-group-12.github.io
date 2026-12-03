@@ -399,8 +399,8 @@ function Panel({ r, item, running }: { r: Result | null; item: Item | null; runn
             </div>
           ) : (
             <div className="lab-skip">
-              <b>Skipped in the browser</b>
-              <p>CLIP and DINOv2 are about 220 MB, so the probes run only in the Gradio version. The samples show their precomputed results.</p>
+              <b>Skipped for uploaded images</b>
+              <p>CLIP and DINOv2 (≈ 220 MB) are not included in the in-browser ONNX bundle. Select a sample image to view their precomputed probe results.</p>
             </div>
           )
         ) : null}

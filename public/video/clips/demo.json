@@ -1,50 +1,54 @@
 [
  {
   "t": 0,
-  "text": "The in-browser demo: all the models behind the results run locally"
+  "text": "In-browser ONNX demo: models run on your laptop GPU (first use downloads once; cached here)"
  },
  {
-  "t": 3.84,
-  "text": "Upload 9 DRAGON test images; the file names tell us the true generator"
+  "t": 3.43,
+  "text": "Simulate upload: pick an uploaded image (schnauzer by PixArt-α) and run"
  },
  {
-  "t": 8.81,
-  "text": "Pick a schnauzer made by PixArt-α, then run: each stage fills in as its models finish"
+  "t": 7.57,
+  "text": "ONNX models run stage by stage in the browser on the laptop GPU"
  },
  {
-  "t": 11.28,
-  "text": "ResNet, then the same image through the filter and crop models"
+  "t": 9.99,
+  "text": "ResNet, then the filter and crop models"
  },
  {
-  "t": 16.48,
-  "text": "Probes: frozen CLIP / DINOv2 layers, a high-pass residual and DCT statistics"
+  "t": 15.2,
+  "text": "Probes: frozen CLIP / DINOv2 layers, high-pass residual and DCT"
  },
  {
-  "t": 18.69,
-  "text": "Shortcut: as α grows, the vote moves to SD 3, the generator that owns “schnauzer” in training"
+  "t": 17.4,
+  "text": "Shortcut: as α grows, the vote shifts to SD 3, the training owner of “schnauzer”"
  },
  {
-  "t": 25.5,
-  "text": "Verdict: the α = 0 ResNet’s answer, and how many of the models agree"
+  "t": 24.22,
+  "text": "Verdict: α = 0 ResNet gets it right, with model agreement"
  },
  {
-  "t": 34.36,
-  "text": "A second image: a leopard made by Kolors"
+  "t": 31.21,
+  "text": "Or click Samples to load a random batch of test images"
  },
  {
-  "t": 36.76,
+  "t": 35.54,
+  "text": "Pick one of the random samples and run all models to completion"
+ },
+ {
+  "t": 37.95,
   "text": "Filters and crops"
  },
  {
-  "t": 40.98,
+  "t": 42.17,
   "text": "Probes"
  },
  {
-  "t": 42.18,
-  "text": "Again the α = 1 model follows the prompt: Flux.1 owns “leopard”"
+  "t": 43.37,
+  "text": "Again the α = 1 model follows the prompt content"
  },
  {
-  "t": 48,
-  "text": "Every number on the site comes from these same checkpoints"
+  "t": 49.18,
+  "text": "Every number on the site comes from these same ONNX checkpoints"
  }
 ]

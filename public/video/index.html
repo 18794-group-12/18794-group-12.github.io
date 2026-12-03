@@ -15,13 +15,23 @@
   <div id="scene"></div>
   <div id="veil"></div>
   <div id="head"><span class="no"></span><span class="tt"></span></div>
+  <div id="cite"></div>
   <div id="chapters"></div>
 </div>
 <div id="ui">
   <button id="play">Play</button>
-  <span id="clock">0:00 / 0:00</span>
-  <input id="bar" type="range" min="0" max="1000" value="0">
-  <select id="jump"></select>
+  <span id="tcur">0:00</span>
+  <div id="scrubWrap">
+    <button id="prevStop" title="Previous section">‹</button>
+    <div id="scrub">
+      <div id="scrubTrack"></div>
+      <div id="scrubThumb"></div>
+      <div id="scrubTip"></div>
+    </div>
+    <button id="nextStop" title="Next section">›</button>
+  </div>
+  <span id="tdur">0:00</span>
+  <button id="speedBtn" title="Playback speed">x1</button>
 </div>
 
 <script src="stage.js"></script>
@@ -57,7 +67,7 @@ const clipLength = src => new Promise((ok, bad) => {
   const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
   v.onloadedmetadata = () => ok(v.duration); v.onerror = () => ok(null); v.src = abs(src);
 });
-let total = 0;
+let total = 0, STOPS = [];
 async function layout() {
   for (const s of TIMELINE) {
     if (s.kind === 'clip' && !s.dur) s.dur = (await clipLength(s.src)) || 20, s.missing = !s.dur;
@@ -67,6 +77,15 @@ async function layout() {
   let t0 = 0;
   for (const s of TIMELINE) { s.t0 = t0; t0 += s.dur; }
   total = t0;
+  STOPS = TIMELINE.flatMap((s, i) => {
+    const label = `${i + 1}. ${s.title || s.id}`;
+    const tStart = Math.min(s.t0 + s.dur - 0.1, s.t0 + (i === 0 ? 0.5 : FADE + 0.45));
+    const tEnd = Math.max(tStart, s.t0 + s.dur - FADE - 0.1);
+    return [
+      { t: tStart, s, label, kind: 'start' },
+      { t: tEnd, s, label, kind: 'end' },
+    ];
+  });
   // chapter bar, segment widths by time
   const ch = $('chapters');
   CHAPTERS.forEach((name, k) => {
@@ -78,7 +97,21 @@ async function layout() {
     c.dataset.from = from; c.dataset.to = to;
     ch.append(c);
   });
-  $('jump').innerHTML = TIMELINE.map((s, i) => `<option value="${s.t0}">${fmt(s.t0)}  ${i + 1}. ${s.title || s.id}</option>`).join('');
+  const track = $('scrubTrack');
+  if (track) {
+    track.innerHTML = '';
+    TIMELINE.forEach((s, i) => {
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.style.width = `${s.dur / total * 100}%`;
+      seg.innerHTML = '<i></i>';
+      seg.dataset.t0 = s.t0;
+      seg.dataset.dur = s.dur;
+      seg.dataset.label = `${i + 1}. ${s.title || s.id}`;
+      track.append(seg);
+    });
+  }
+  if ($('tdur')) $('tdur').textContent = fmt(total);
 }
 const find = t => TIMELINE.find(s => t < s.t0 + s.dur) || TIMELINE[TIMELINE.length - 1];
 
@@ -98,8 +131,9 @@ function mount(s) {
     cur.inst = SCENES[s.id] ? SCENES[s.id](host, s) : { render() {} };
   }
   const head = $('head');
-  head.querySelector('.no').textContent = s.title ? `0${s.ch + 1} · ${CHAPTERS[s.ch].toUpperCase()}` : '';
+  head.querySelector('.no').textContent = s.title ? `0${s.ch + 1} ${CHAPTERS[s.ch].toUpperCase()}` : '';
   head.querySelector('.tt').textContent = s.title;
+  $('cite').textContent = s.cite || '';
 }
 
 const seeked = v => new Promise(ok => {
@@ -125,6 +159,7 @@ async function draw(t, exact) {
       if (v.readyState < 1) await new Promise(ok => v.addEventListener('loadedmetadata', ok, { once: true }));
       if (Math.abs(v.currentTime - target) > 1e-3 || v.readyState < 2) { const p = seeked(v); v.currentTime = target; await p; }
     } else if (playing && lt < v.duration - 0.05) {
+      v.playbackRate = rate;
       if (v.paused) { v.currentTime = target; v.play().catch(() => 0); }
       else if (Math.abs(v.currentTime - target) > 0.3) v.currentTime = target;
     } else { v.pause(); if (Math.abs(v.currentTime - target) > 0.04) v.currentTime = target; }
@@ -137,15 +172,21 @@ async function draw(t, exact) {
   const f = Math.max(0, Math.min(1, lt / FADE, (s.dur - lt) / FADE));
   veil.style.opacity = s === TIMELINE[0] && lt < FADE ? 0 : 1 - f;
   $('head').style.opacity = Math.min(1, Math.max(0, (lt - 0.3) / 0.5)) * f;
+  $('cite').style.opacity = cur.s.cite ? $('head').style.opacity : 0;
   for (const c of $('chapters').children) {
     const from = +c.dataset.from, to = +c.dataset.to;
     c.querySelector('i').style.width = `${Math.max(0, Math.min(1, (t - from) / (to - from))) * 100}%`;
     c.classList.toggle('on', t >= from && t < to);
   }
   if (!RENDER) {
-    $('clock').textContent = `${fmt(t)} / ${fmt(total)}`;
-    $('bar').value = Math.round(t / total * 1000);
-    $('jump').value = String(s.t0);
+    $('tcur').textContent = fmt(t);
+    const pct = Math.max(0, Math.min(1, t / total)) * 100;
+    $('scrubThumb').style.left = `${pct}%`;
+    for (const seg of $('scrubTrack').children) {
+      const t0 = +seg.dataset.t0, dur = +seg.dataset.dur;
+      seg.querySelector('i').style.width = `${Math.max(0, Math.min(1, (t - t0) / dur)) * 100}%`;
+      seg.classList.toggle('on', t >= t0 && t < t0 + dur);
+    }
   }
 }
 
@@ -158,19 +199,23 @@ function narrate(t) {
   if (key !== voice.key) {
     if (voice.audio) voice.audio.pause();
     voice.key = key; voice.audio = null;
-    if (key) { const a = new Audio(`/audio/lines/${key}.wav`); a.currentTime = lt - nt.lines[ln].start; a.play().catch(() => 0); voice.audio = a; }
-  } else if (voice.audio && Math.abs(voice.audio.currentTime - (lt - nt.lines[ln].start)) > 0.35) voice.audio.currentTime = lt - nt.lines[ln].start;
+    if (key) { const a = new Audio(`/audio/lines/${key}.wav`); a.playbackRate = rate; a.currentTime = lt - nt.lines[ln].start; a.play().catch(() => 0); voice.audio = a; }
+  } else if (voice.audio) {
+    voice.audio.playbackRate = rate;
+    if (Math.abs(voice.audio.currentTime - (lt - nt.lines[ln].start)) > 0.35) voice.audio.currentTime = lt - nt.lines[ln].start;
+  }
 }
 
 /* ---------- preview playback ---------- */
-let clock = 0, playing = false, last = null;
+let clock = 0, playing = false, last = null, rate = 1;
+const RATES = [1, 2, 3, 0.5];
 function fit() {
   const k = Math.min(innerWidth / 1280, (innerHeight - 64) / 720);
   screen.style.transform = `translate(${(innerWidth - 1280 * k) / 2}px, ${(innerHeight - 64 - 720 * k) / 2}px) scale(${k})`;
 }
 function loop(now) {
   if (playing && last !== null) {
-    clock += Math.min(now - last, 100) / 1000;
+    clock += Math.min(now - last, 100) / 1000 * rate;
     if (cur && cur.video && !cur.video.paused && cur.s === find(clock)) clock = cur.s.t0 + cur.video.currentTime;
     if (clock >= total) { clock = total - 0.01; setPlaying(false); }
   }
@@ -196,13 +241,57 @@ VIDEO.ready.then(() => {
   fit(); addEventListener('resize', fit);
   clock = params.has('t') ? +params.get('t') : 0;
   if (params.has('scene')) { const s = TIMELINE.find(x => x.id === params.get('scene')); if (s) clock = s.t0; }
+  const stepSection = dir => {
+    const curIdx = TIMELINE.indexOf(find(clock));
+    const idx = Math.max(0, Math.min(TIMELINE.length - 1, curIdx + dir));
+    const s = TIMELINE[idx];
+    clock = Math.min(s.t0 + s.dur - 0.1, s.t0 + (idx === 0 ? 0.5 : FADE + 0.45));
+  };
+  const scrubAt = clientX => {
+    const rect = $('scrub').getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const rawT = frac * total;
+    const s = find(rawT), idx = TIMELINE.indexOf(s);
+    return { t: rawT, tip: `${idx + 1}. ${s.title || s.id} · ${fmt(rawT)}`, pct: frac * 100 };
+  };
   $('play').onclick = () => setPlaying(!playing);
-  $('bar').oninput = e => { clock = e.target.value / 1000 * total; };
-  $('jump').onchange = e => { clock = +e.target.value + 0.001; };
+  $('speedBtn').onclick = () => {
+    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
+    $('speedBtn').textContent = `x${rate}`;
+    $('speedBtn').classList.toggle('on', rate !== 1);
+  };
+  $('prevStop').onclick = () => stepSection(-1);
+  $('nextStop').onclick = () => stepSection(1);
+  let dragging = false;
+  const updateTip = clientX => {
+    const res = scrubAt(clientX);
+    const tip = $('scrubTip');
+    tip.textContent = res.tip;
+    tip.style.left = `${Math.max(6, Math.min(94, res.pct))}%`;
+    return res;
+  };
+  $('scrub').onpointerdown = e => {
+    dragging = true;
+    $('scrub').classList.add('dragging');
+    $('scrub').setPointerCapture(e.pointerId);
+    clock = updateTip(e.clientX).t;
+  };
+  $('scrub').onpointermove = e => {
+    const res = updateTip(e.clientX);
+    if (dragging) clock = res.t;
+  };
+  $('scrub').onpointerup = e => {
+    if (!dragging) return;
+    dragging = false;
+    $('scrub').classList.remove('dragging');
+    $('scrub').releasePointerCapture(e.pointerId);
+  };
   addEventListener('keydown', e => {
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
     if (e.key === 'ArrowRight') clock = Math.min(total - 0.01, clock + 5);
     if (e.key === 'ArrowLeft') clock = Math.max(0, clock - 5);
+    if (e.key === ',' || e.key === '[') stepSection(-1);
+    if (e.key === '.' || e.key === ']') stepSection(1);
   });
   window.player = { seek: t => { clock = t; }, get t() { return clock; }, play: () => setPlaying(true), pause: () => setPlaying(false) };
   requestAnimationFrame(loop);

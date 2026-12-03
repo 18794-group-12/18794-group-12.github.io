@@ -19,11 +19,11 @@ SCENES.title = host => {
 
   const S = 104, G = 14, X0 = (1280 - (10 * S + 9 * G)) / 2, Y = 276;
   const pics = GEN.map((g, k) => B.img(`${IMG}${g}_60_8_train.jpg`, X0 + k * (S + G), Y, S, S, 12));
-  const qs = GEN.map((g, k) => { const p = B.el('pill grey', X0 + k * (S + G) + S / 2 - 22, Y + S + 12, 44, null, '?'); return p; });
-  const names = D.names.map((n, k) => { const p = B.el('pill blue', X0 + k * (S + G) + 2, Y + S + 12, S - 4, null, n); p.style.fontSize = n.length > 8 ? '11.5px' : '13px'; p.style.padding = '0'; return p; });
-  const sub = B.text(640, 468, 'Attributing images to 10 diffusion generators, and a shortcut that hides in the data', 20, C.sub);
-  const authors = B.text(640, 544, 'Shane Chen  ·  Yuxuan Hu  ·  Zihui Jin  ·  Sabrina Li  ·  Ilai Tamari', 17, C.ink, 500);
-  const team = B.text(640, 582, '18-794  ·  Group 12', 15, C.sub);
+  const qs = GEN.map((g, k) => { const p = B.el('ab', X0 + k * (S + G), Y + S + 12, S, 28, '?'); p.style.cssText += `;text-align:center;font-weight:700;color:${C.sub};line-height:28px;font-size:16px`; return p; });
+  const names = D.names.map((n, k) => { const p = B.el('ab', X0 + k * (S + G), Y + S + 12, S, 28, n); p.style.cssText += `;text-align:center;font-weight:700;color:${C.blue};line-height:28px;white-space:nowrap;font-size:${n.length > 8 ? '13px' : '14px'}`; return p; });
+  const authors = B.text(640, 478, 'Shane Chen  ·  Yuxuan Hu  ·  Zihui Jin  ·  Sabrina Li  ·  Ilai Tamari', 20, C.ink, 500);
+  const team = B.text(640, 518, '18-794  ·  Group 12', 20, C.ink, 500);
+  const url = B.text(640, 560, 'https://18794-group-12.github.io', 18, C.blue, 500);
 
   return {
     render(t) {
@@ -33,9 +33,9 @@ SCENES.title = host => {
       const b2 = beat('title', 2, 11);
       qs.forEach((q, k) => { if (t > b2 + k * 0.08) q.style.visibility = 'hidden'; });
       names.forEach((n, k) => show(n, out(seg(t, b2 + k * 0.08, 0.4)), { dy: 8 }));
-      show(sub, out(seg(t, b2 + 1.2, 0.8)));
-      show(authors, out(seg(t, b2 + 1.8, 0.8)));
-      show(team, out(seg(t, b2 + 2.2, 0.8)));
+      show(authors, out(seg(t, b2 + 1.2, 0.8)));
+      show(team, out(seg(t, b2 + 1.6, 0.8)));
+      show(url, out(seg(t, b2 + 2.0, 0.8)));
     },
   };
 };
