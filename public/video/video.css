@@ -27,6 +27,9 @@ body.render { background: #fff; overflow: hidden; }
 #chapters .c span { display: block; margin-top: 5px; font-size: 12px; color: #929295; white-space: nowrap; }
 #chapters .c.on span { color: var(--ink); font-weight: 700; }
 #veil { position: absolute; inset: 0; background: #fff; pointer-events: none; opacity: 0; }
+/* subtitles: plain text on one line, no box; scenes are lifted (timeline fit) so nothing sits under it */
+#subtitle { position: absolute; left: 0; right: 0; top: 632px; height: 30px; font-family: "Google Sans Local", -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 30px; letter-spacing: .005em; color: var(--ink); text-align: center; white-space: nowrap; pointer-events: none; opacity: 0; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+body.render #subtitle { transition: none; }
 
 /* scene building blocks (absolute positions in screen px) */
 .ab { position: absolute; }
@@ -75,8 +78,7 @@ body.render #ui { display: none; }
 .step { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 21px; font-weight: 700; }
 .step span { display: inline-flex; align-items: center; justify-content: center; width: 27px; height: 27px; border-radius: 50%;
   background: var(--blue); color: #fff; font-size: 14px; }
-.mpanel { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 16px;
-  border: 2px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.mpanel { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 0 8px; }
 .mpanel > b { text-align: center; font-size: 19px; }
 .mpanel > em { text-align: center; font-style: normal; font-size: 14px; color: var(--sub); }
 .thumbs { display: flex; justify-content: center; gap: 8px; margin-bottom: 6px; }
@@ -116,3 +118,11 @@ body.render #ui { display: none; }
 .window .bar i { position: absolute; top: 12px; width: 12px; height: 12px; border-radius: 50%; }
 .window .bar span { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); height: 22px; padding: 0 60px; border-radius: 6px; background: #fff; font-size: 12.5px; line-height: 22px; color: var(--sub); }
 .window video { position: absolute; left: 0; right: 0; top: 36px; bottom: 0; width: 100%; height: calc(100% - 36px); object-fit: cover; object-position: top; background: #fff; }
+
+/* labels are plain coloured text, no pill or tinted box (video only; the slide-assets keep their own look) */
+.pill, .pill.blue, .pill.red, .pill.green, .pill.grey,
+#bstage.res .pill, #bstage.res .pill.ok, #bstage.res .pill.no,
+#bstage .badge, #bstage.flow .finalpill,
+.verdict, .verdict.ok, .verdict.no, .verdict.other,
+.who, .who.ok, .who.no { border-color: transparent !important; background: none !important; box-shadow: none !important; }
+#bstage.res .pill:not(.ok):not(.no), .pill.grey { color: var(--sub); }

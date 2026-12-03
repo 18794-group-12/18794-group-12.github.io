@@ -16,6 +16,7 @@
   <div id="veil"></div>
   <div id="head"><span class="no"></span><span class="tt"></span></div>
   <div id="cite"></div>
+  <div id="subtitle"></div>
   <div id="chapters"></div>
 </div>
 <div id="ui">
@@ -130,6 +131,10 @@ function mount(s) {
     sceneEl.append(host);
     cur.inst = SCENES[s.id] ? SCENES[s.id](host, s) : { render() {} };
   }
+  // lift / shrink the scene so it ends above the subtitle line (fit in timeline.js)
+  const [up, k] = s.fit || [0, 1];
+  sceneEl.style.transformOrigin = `640px ${70 + up}px`;
+  sceneEl.style.transform = up || k !== 1 ? `translateY(${-up}px) scale(${k})` : '';
   const head = $('head');
   head.querySelector('.no').textContent = s.title ? `0${s.ch + 1} ${CHAPTERS[s.ch].toUpperCase()}` : '';
   head.querySelector('.tt').textContent = s.title;
@@ -147,6 +152,42 @@ const seeked = v => new Promise(ok => {
 async function settle() {
   const imgs = [...sceneEl.querySelectorAll('img')].filter(i => !i.complete || !i.naturalWidth);
   await Promise.all(imgs.map(i => i.decode().catch(() => 0)));
+}
+
+/* ---------- subtitles: one line at a time ----------
+   A narration line that is too wide is cut at sentence ends, then commas, then the middle word;
+   each piece is shown for a share of the line's time that matches its length. */
+const SUB_W = 1120;
+const ctx2d = document.createElement('canvas').getContext('2d');
+const width = txt => { ctx2d.font = '500 22px "Google Sans Local"'; return ctx2d.measureText(txt).width; };
+function cut(txt) {
+  if (width(txt) <= SUB_W) return [txt];
+  for (const re of [/(?<=[.?!])\s+/, /(?<=[,;:])\s+/]) {
+    const parts = txt.split(re);
+    if (parts.length < 2) continue;
+    // join neighbours back while they still fit, so pieces are as long as possible
+    const out = [];
+    for (const p of parts) {
+      if (out.length && width(out[out.length - 1] + ' ' + p) <= SUB_W) out[out.length - 1] += ' ' + p;
+      else out.push(p);
+    }
+    if (out.length > 1) return out.flatMap(cut);
+  }
+  const w = txt.split(' '), m = Math.ceil(w.length / 2);
+  return w.length < 2 ? [txt] : [...cut(w.slice(0, m).join(' ')), ...cut(w.slice(m).join(' '))];
+}
+const pieceCache = new Map();
+function pieceAt(line, dt) {
+  let ps = pieceCache.get(line);
+  if (!ps) {
+    const parts = cut(line.text), n = parts.reduce((a, p) => a + p.length, 0);
+    let acc = 0;
+    ps = parts.map(p => { const from = acc / n * line.dur; acc += p.length; return { p, from }; });
+    pieceCache.set(line, ps);
+  }
+  let cur = ps[0].p;
+  for (const x of ps) if (dt >= x.from) cur = x.p;
+  return cur;
 }
 
 /* draw time t; in render mode wait until the frame is complete */
@@ -173,6 +214,16 @@ async function draw(t, exact) {
   veil.style.opacity = s === TIMELINE[0] && lt < FADE ? 0 : 1 - f;
   $('head').style.opacity = Math.min(1, Math.max(0, (lt - 0.3) / 0.5)) * f;
   $('cite').style.opacity = cur.s.cite ? $('head').style.opacity : 0;
+  const nt = (window.TIMINGS || {})[s.id];
+  const subLine = nt ? nt.lines.find(l => lt >= l.start && lt < l.start + l.dur) : null;
+  const subEl = $('subtitle');
+  const piece = subLine && subLine.text ? pieceAt(subLine, lt - subLine.start) : '';
+  if (piece) {
+    if (subEl.textContent !== piece) subEl.textContent = piece;
+    subEl.style.opacity = f;
+  } else {
+    subEl.style.opacity = 0;
+  }
   for (const c of $('chapters').children) {
     const from = +c.dataset.from, to = +c.dataset.to;
     c.querySelector('i').style.width = `${Math.max(0, Math.min(1, (t - from) / (to - from))) * 100}%`;
