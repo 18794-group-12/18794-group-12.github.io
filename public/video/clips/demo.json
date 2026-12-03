@@ -4,11 +4,11 @@
   "text": "In-browser ONNX demo: models run on your laptop GPU (first use downloads once; cached here)"
  },
  {
-  "t": 3.43,
+  "t": 3.44,
   "text": "Simulate upload: pick an uploaded image (schnauzer by PixArt-α) and run"
  },
  {
-  "t": 7.57,
+  "t": 7.58,
   "text": "ONNX models run stage by stage in the browser on the laptop GPU"
  },
  {
@@ -16,11 +16,11 @@
   "text": "ResNet, then the filter and crop models"
  },
  {
-  "t": 15.2,
+  "t": 15.21,
   "text": "Probes: frozen CLIP / DINOv2 layers, high-pass residual and DCT"
  },
  {
-  "t": 17.4,
+  "t": 17.41,
   "text": "Shortcut: as α grows, the vote shifts to SD 3, the training owner of “schnauzer”"
  },
  {
@@ -28,15 +28,15 @@
   "text": "Verdict: α = 0 ResNet gets it right, with model agreement"
  },
  {
-  "t": 31.21,
+  "t": 31.22,
   "text": "Or click Samples to load a random batch of test images"
  },
  {
-  "t": 35.54,
+  "t": 35.55,
   "text": "Pick one of the random samples and run all models to completion"
  },
  {
-  "t": 37.95,
+  "t": 37.96,
   "text": "Filters and crops"
  },
  {
@@ -44,11 +44,15 @@
   "text": "Probes"
  },
  {
-  "t": 43.37,
+  "t": 43.38,
   "text": "Again the α = 1 model follows the prompt content"
  },
  {
-  "t": 49.18,
+  "t": 49.19,
   "text": "Every number on the site comes from these same ONNX checkpoints"
+ },
+ {
+  "t": 55.18,
+  "text": "Or click Run all to batch-process the entire queue"
  }
 ]

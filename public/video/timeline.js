@@ -25,6 +25,6 @@ window.TIMELINE = [
   { id: 'unseen',      ch: 5, kind: 'html', dur: 14, title: 'Unseen derivatives' },
   { id: 'holdout',     ch: 5, kind: 'html', dur: 14, title: 'A generator left out', cite: 'MSP: Hendrycks & Gimpel, 2017 · Energy: Liu et al., 2020' },
   { id: 'takeaways',   ch: 6, kind: 'html', dur: 15, title: 'Take-aways' },
-  { id: 'demo',        ch: 6, kind: 'html', dur: 53.0, title: 'Live demo', clip: './clips/demo.mp4' },
+  { id: 'demo',        ch: 6, kind: 'html', dur: 64.0, title: 'Live demo', clip: './clips/demo.mp4' },
   { id: 'end',         ch: 6, kind: 'html', dur: 6, title: '' },
 ];
