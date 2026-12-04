@@ -21,10 +21,19 @@ window.stageFrame = function (host, view) {
   host.append(frame);
 
   function play(renderAt, total, timeline = {}) {
-    const draw = t => renderAt(((t % total) + total) % total);
+    const end = Math.max(0, total - 0.001);
+    const draw = t => renderAt(Math.max(0, Math.min(t, end)));
     let paused = false, clock = 0, last = null, raf = 0;
     const loop = now => {
-      if (last !== null && !paused) clock += Math.min(now - last, 100) / 1000;
+      if (last !== null && !paused) {
+        clock += Math.min(now - last, 100) / 1000;
+        if (clock >= end) {
+          clock = end;
+          paused = true;
+          draw(clock);
+          if (player.onchange) player.onchange(paused);
+        }
+      }
       last = now; draw(clock); raf = requestAnimationFrame(loop);
     };
     const fit = () => { frame.style.transform = `scale(${Math.min(host.clientWidth / view.w, host.clientHeight / view.h)})`; };
@@ -34,7 +43,11 @@ window.stageFrame = function (host, view) {
     const player = {
       view,
       restart() { clock = 0; paused = false; },
-      toggle() { paused = !paused; return paused; },
+      toggle() {
+        if (paused && clock >= end) clock = 0;
+        paused = !paused;
+        return paused;
+      },
       seek(t) { clock = t; paused = true; draw(t); return paused; },
       timeline: { TOTAL: total, ...timeline },
       destroy() { cancelAnimationFrame(raf); watcher.disconnect(); frame.remove(); },

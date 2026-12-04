@@ -412,10 +412,10 @@ function AlphaBody() {
     setView({ gens, cells: gens.map((g) => shuffled(pool.alpha[k].samples[g]).slice(0, 6)) });
   }, [pool, k, tick]);
 
-  // step through α on its own
+  // step through α once and stop on the final α = 1 state
   useEffect(() => {
-    if (!running || !pool) return;
-    const id = setTimeout(() => setK((v) => (v + 1) % pool.alpha.length), 3400);
+    if (!running || !pool || k >= pool.alpha.length - 1) return;
+    const id = setTimeout(() => setK((v) => Math.min(v + 1, pool.alpha.length - 1)), 3400);
     return () => clearTimeout(id);
   }, [running, pool, k, tick]);
 
@@ -601,10 +601,10 @@ function CropBody({ item }: { item: SeenItem }) {
 
   const L = 340, IX = 24, IY = 62, VX = 420, VY = 62;
 
-  // step through the four crops, then start over
+  // step through the four crops once and stop on the final state
   useEffect(() => {
-    if (!running) return;
-    const id = setTimeout(() => setStep((s) => (s + 1) % CROPS.length), step < 0 ? 500 : 2600);
+    if (!running || step >= CROPS.length - 1) return;
+    const id = setTimeout(() => setStep((s) => Math.min(s + 1, CROPS.length - 1)), step < 0 ? 500 : 2600);
     return () => clearTimeout(id);
   }, [running, step]);
 
