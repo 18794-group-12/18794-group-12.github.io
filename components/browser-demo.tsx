@@ -9,6 +9,31 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ALPHA_ROWS, NAMES, STAGES, truthOf, type Guess, type View, type WorkerMsg } from '@/lib/attrib/stages';
 
 const MAX_IMAGES = 9;
+/* First two Sample draws are curated to match the paper's findings; 3rd+ draw is random. */
+const CURATED_SAMPLE_ROUNDS: string[][] = [
+  [
+    'sd_cascade_91_8_train',
+    'pixart_alpha_52_8_train',
+    'pixart_alpha_42_8_train',
+    'if_66_8_train',
+    'kandinsky_24_8_train',
+    'flux_1_99_8_train',
+    'lumina_49_8_train',
+    'sdxl_96_8_train',
+    'kolors_60_8_train',
+  ],
+  [
+    'pixart_alpha_42_8_train',
+    'pixart_alpha_52_8_train',
+    'kolors_60_8_train',
+    'sdxl_24_8_train',
+    'kandinsky_2_8_train',
+    'sd_cascade_66_8_train',
+    'lumina_24_8_train',
+    'hyper_sd_2_8_train',
+    'hyper_sd_52_8_train',
+  ],
+];
 type Sample = { id: string; file: string; thumb: string; truth: number; probes: { label: string; pred: number; conf: number }[] };
 type Item = { id: string; name: string; thumb: string; src: Blob | string; truth: number | null; probes: Sample['probes'] | null; final?: number };
 type Result = {
@@ -120,6 +145,7 @@ function Card({ i, r, running, wide, children }: { i: number; r: Result | null; 
 export function BrowserDemo() {
   const worker = useRef<Worker | null>(null);
   const job = useRef(0);
+  const sampleRound = useRef(0);
   const finish = useRef<(() => void) | null>(null);
   const [samples, setSamples] = useState<Sample[]>([]);
   const [items, setItems] = useState<Item[]>([]);
@@ -160,7 +186,20 @@ export function BrowserDemo() {
   }, []);
 
   const loadSamples = () => {
-    const pick = [...samples].sort(() => Math.random() - 0.5).slice(0, MAX_IMAGES);
+    const preset = CURATED_SAMPLE_ROUNDS[sampleRound.current];
+    sampleRound.current += 1;
+    let pick: Sample[];
+    if (preset) {
+      const byId = new Map(samples.map((s) => [s.id, s]));
+      pick = preset.map((id) => byId.get(id)).filter((s): s is Sample => !!s).slice(0, MAX_IMAGES);
+      if (pick.length < MAX_IMAGES) {
+        const used = new Set(pick.map((s) => s.id));
+        const fill = [...samples].filter((s) => !used.has(s.id)).sort(() => Math.random() - 0.5);
+        pick = [...pick, ...fill].slice(0, MAX_IMAGES);
+      }
+    } else {
+      pick = [...samples].sort(() => Math.random() - 0.5).slice(0, MAX_IMAGES);
+    }
     setItems(pick.map((s) => ({ id: s.id, name: `${s.id}.png`, thumb: `/web/demo/${s.thumb}`, src: `/web/demo/${s.file}`, truth: s.truth, probes: s.probes })));
     setPicked(0);
     setR(null);

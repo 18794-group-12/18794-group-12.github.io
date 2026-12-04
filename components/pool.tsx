@@ -64,21 +64,45 @@ export function shuffled<T>(list: T[]): T[] {
 
 type Base = { id: string; cls: string; true: number };
 
-/* all classes in shuffled order, each with its images; `prefer` items come first */
-function drawAll<T extends Base>(items: T[], prefer?: (it: T) => boolean) {
+/* all classes in shuffled order, each with its images; `prefer` items come first.
+   When `pinnedIds` is provided (for the first two demo rounds), the matching classes are placed
+   first in that exact order with each pinned image first in its class; remaining classes are shuffled. */
+function drawAll<T extends Base>(items: T[], prefer?: (it: T) => boolean, pinnedIds?: string[]) {
   const byCls = new Map<string, T[]>();
-  for (const it of items) byCls.set(it.cls, [...(byCls.get(it.cls) ?? []), it]);
-  let names = shuffled([...byCls.keys()]);
+  const byId = new Map<string, T>();
+  for (const it of items) {
+    byCls.set(it.cls, [...(byCls.get(it.cls) ?? []), it]);
+    byId.set(it.id, it);
+  }
+  const pinnedEntries: { cls: string; id: string }[] = [];
+  const pinnedClasses = new Set<string>();
+  for (const id of pinnedIds ?? []) {
+    const it = byId.get(id);
+    if (it && !pinnedClasses.has(it.cls)) {
+      pinnedClasses.add(it.cls);
+      pinnedEntries.push({ cls: it.cls, id: it.id });
+    }
+  }
+  let restNames = shuffled([...byCls.keys()].filter((c) => !pinnedClasses.has(c)));
   if (prefer) {
     const score = (c: string) => byCls.get(c)!.filter(prefer).length;
-    names = names.filter((c) => score(c) > 0).concat(names.filter((c) => score(c) === 0));
+    restNames = restNames.filter((c) => score(c) > 0).concat(restNames.filter((c) => score(c) === 0));
   }
-  return names.map((cls) => {
+  const pinnedGroups = pinnedEntries.map(({ cls, id }) => {
+    const all = shuffled(byCls.get(cls)!);
+    const lead = byId.get(id)!;
+    const others = all.filter((it) => it.id !== id);
+    const pref = prefer ? others.filter(prefer) : [];
+    const tail = others.filter((it) => !pref.includes(it));
+    return { cls, items: [lead, ...pref, ...tail] };
+  });
+  const restGroups = restNames.map((cls) => {
     const all = shuffled(byCls.get(cls)!);
     const first = prefer ? all.filter(prefer) : [];
     const rest = all.filter((it) => !first.includes(it));
     return { cls, items: [...first, ...rest] };
   });
+  return [...pinnedGroups, ...restGroups];
 }
 
 export function Picker<T extends Base>({
@@ -88,6 +112,7 @@ export function Picker<T extends Base>({
   value,
   onPick,
   prefer,
+  curated,
 }: {
   items: T[];
   names: string[];
@@ -95,9 +120,11 @@ export function Picker<T extends Base>({
   value?: string;
   onPick: (it: T) => void;
   prefer?: (it: T) => boolean;
+  curated?: string[][];
 }) {
   const strip = useRef<HTMLDivElement>(null);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const round = useRef(0);
   const [allGroups, setAllGroups] = useState<{ cls: string; items: T[] }[]>([]);
   const [thumbSize, setThumbSize] = useState(72);
 
@@ -139,13 +166,18 @@ export function Picker<T extends Base>({
   }, [allGroups.length, nearestGroup, scrollToGroup]);
 
   const reshuffle = () => {
-    const g = drawAll(items, prefer);
+    const pinned = curated && round.current < curated.length ? curated[round.current] : undefined;
+    round.current += 1;
+    const g = drawAll(items, prefer, pinned);
     setAllGroups(g);
     if (g[0]?.items[0]) onPick(g[0].items[0]);
   };
 
   // first draw happens on the client, so the server render and the first client render agree
-  useEffect(reshuffle, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    round.current = 0;
+    reshuffle();
+  }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // dynamically size thumbnails so one full class fits cleanly between the faded edges
   useEffect(() => {

@@ -24,6 +24,22 @@ const VIEWS = {
 
 type Viz = keyof typeof VIEWS;
 
+/* Curated first two rounds (initial + 1st shuffle; first two classes pinned for initial + 1st right step) */
+const CURATED: Partial<Record<Viz, string[][]>> = {
+  resnet: [
+    ['sd_cascade_49_8_train', 'if_45_8_train'],
+    ['if_16_8_train', 'pixart_alpha_52_8_train'],
+  ],
+  filters: [
+    ['sd_cascade_2_8_train', 'sdxl_49_8_train'],
+    ['kandinsky_60_8_train', 'sd_cascade_51_8_train'],
+  ],
+  probes: [
+    ['lumina_121_0_test', 'kolors_198_0_test'],
+    ['hyper_sd_321_0_test', 'sd_cascade_242_0_test'],
+  ],
+};
+
 /* the fields each flow in flows.js reads from a picked image */
 function toFlow(viz: Viz, pool: Pool, it: SeenItem | NovelItem) {
   if (viz === 'probes') {
@@ -92,6 +108,7 @@ export function VizFrame({ viz, title, caption, pick }: { viz: Viz; title?: stri
           dir={pick}
           value={item?.id}
           onPick={setItem}
+          curated={CURATED[viz]}
         />
       ) : null}
       <div className="fig-card" style={{ aspectRatio: VIEWS[viz] }}>

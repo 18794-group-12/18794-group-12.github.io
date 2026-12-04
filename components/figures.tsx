@@ -569,7 +569,21 @@ export function CropFlow({ caption }: { caption?: string }) {
       h={470}
       caption={caption}
       replay={item?.id}
-      top={pool ? <Picker items={pool.seen} names={pool.names} dir="seen" value={item?.id} onPick={setItem} /> : null}
+      top={
+        pool ? (
+          <Picker
+            items={pool.seen}
+            names={pool.names}
+            dir="seen"
+            value={item?.id}
+            onPick={setItem}
+            curated={[
+              ['sd_3_45_8_train', 'flux_1_16_8_train'],
+              ['kandinsky_52_8_train', 'sd_cascade_96_8_train'],
+            ]}
+          />
+        ) : null
+      }
     >
       {item ? <CropBody item={item} /> : null}
     </Stage>
@@ -713,7 +727,21 @@ export function TwoWays({ caption }: { caption?: string }) {
       h={340}
       caption={caption}
       replay={item?.id}
-      top={pool ? <Picker items={pool.seen} names={pool.names} dir="seen" value={item?.id} onPick={setItem} /> : null}
+      top={
+        pool ? (
+          <Picker
+            items={pool.seen}
+            names={pool.names}
+            dir="seen"
+            value={item?.id}
+            onPick={setItem}
+            curated={[
+              ['sd_cascade_96_8_train', 'sdxl_24_8_train'],
+              ['pixart_alpha_42_8_train', 'kolors_60_8_train'],
+            ]}
+          />
+        ) : null
+      }
     >
       {pool && item ? <TwoWaysBody item={item} pool={pool} /> : null}
     </Stage>
@@ -776,7 +804,18 @@ export function AlphaSweep({ caption }: { caption?: string }) {
       replay={item?.id}
       top={
         pool ? (
-          <Picker items={items} names={pool.names} dir="seen" value={item?.id} onPick={setItem} prefer={follows} />
+          <Picker
+            items={items}
+            names={pool.names}
+            dir="seen"
+            value={item?.id}
+            onPick={setItem}
+            prefer={follows}
+            curated={[
+              ['sd_cascade_96_8_train', 'sdxl_24_8_train'],
+              ['pixart_alpha_42_8_train', 'kolors_60_8_train'],
+            ]}
+          />
         ) : null
       }
     >
