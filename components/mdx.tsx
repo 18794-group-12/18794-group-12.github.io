@@ -5,6 +5,7 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { VizFrame } from './viz-frame';
 import { BrowserDemo } from './browser-demo';
+import { PatchGrid } from './patch-grid';
 import {
   AccuracyCurve,
   AlphaGrid,
@@ -27,6 +28,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab,
     VizFrame,
     BrowserDemo,
+    PatchGrid,
     Question,
     GeneratorGrid,
     SplitTree,
